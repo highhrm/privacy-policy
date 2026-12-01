@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HighHRM | Chính sách Quyền riêng tư và Điều khoản sử dụng / Privacy Policy and Terms of Service</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --page: #f2f6fd;
+      --surface: #fff;
+      --surface-muted: #f8fafc;
+      --text: #101828;
+      --muted: #475467;
+      --line: #d0d5dd;
+      --accent: #175cd3;
+      --accent-soft: #eff8ff;
+      --focus: #1570ef;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --gutter: clamp(12px, 4vw, 32px);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #0f131a;
+        --surface: #171e29;
+        --surface-muted: #1c2533;
+        --text: #f2f4f7;
+        --muted: #c1cad7;
+        --line: #3b485b;
+        --accent: #84b9ff;
+        --accent-soft: #1c304c;
+        --focus: #84b9ff;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 12px; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--page);
+      font: 1rem/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+      overflow-wrap: anywhere;
+    }
+    a { color: var(--accent); text-underline-offset: 0.18em; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.3; font-weight: 650; }
+    h2 { font-size: clamp(1.25rem, 1rem + 1vw, 1.625rem); margin: 0 0 12px; }
+    h3 { font-size: 1.125rem; margin: 0 0 8px; }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 8px 0 12px; padding-inline-start: 1.5em; }
+    li + li { margin-top: 8px; }
+    main, .footer {
+      width: min(100%, 68rem);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+    main { padding-top: clamp(12px, 3vw, 32px); }
+    .visually-hidden, .language-option {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      margin: 0;
+      clip-path: inset(50%);
+    }
+    .language-option { inset: 0 auto auto 0; }
+    .page-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 12px;
+    }
+    #privacy-policy { scroll-margin-top: 76px; }
+    .language-picker {
+      display: flex;
+      padding: 3px;
+      gap: 4px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--surface-muted);
+    }
+    .language-picker label {
+      display: grid;
+      place-items: center;
+      min-height: 48px;
+      padding-inline: 12px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .language-picker label:hover { color: var(--accent); }
+    #language-vi:checked ~ .site label[for="language-vi"],
+    #language-en:checked ~ .site label[for="language-en"] {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    #language-vi:focus-visible ~ .site label[for="language-vi"],
+    #language-en:focus-visible ~ .site label[for="language-en"] {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    #language-vi:checked ~ .site [lang="en"]:not(label),
+    #language-en:checked ~ .site [lang="vi"]:not(label) { display: none; }
+    .document {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: clamp(16px, 4vw, 40px);
+      border-radius: var(--radius-lg);
+    }
+    .document + .document { margin-top: 24px; }
+    .document-header { border-bottom: 1px solid var(--line); padding-bottom: 20px; }
+    .meta { color: var(--muted); font-size: 0.875rem; margin: 4px 0 0; }
+    .clause { margin-top: 24px; }
+    .clause + .clause { border-top: 1px solid var(--line); padding-top: 24px; }
+    .clause [lang] > :last-child, .callout > :last-child { margin-bottom: 0; }
+    #account-deletion:target h3 { color: var(--accent); }
+    .callout {
+      padding: 12px 16px;
+      margin: 16px 0;
+      border-inline-start: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+    }
+    .table-wrap {
+      margin: 12px 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    th, td { padding: 12px; text-align: start; vertical-align: top; }
+    thead th { background: var(--accent-soft); color: var(--accent); }
+    thead th:first-child { width: 18%; }
+    tbody th, td { border-top: 1px solid var(--line); }
+    tbody tr:nth-child(even) { background: var(--surface-muted); }
+    .cell-label { display: none; }
+    @media screen and (max-width: 52rem) {
+      :root { --gutter: 12px; }
+      .document { padding-inline: 12px; }
+      .table-wrap { border: 0; overflow: visible; }
+      table, tbody, tr, th, td { display: block; }
+      thead {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      tbody tr {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+      }
+      tbody tr + tr { margin-top: 12px; }
+      tbody th { border-top: 0; background: var(--accent-soft); }
+      .cell-label {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--muted);
+        font-weight: 650;
+      }
+    }
+    code { font-size: 0.9em; }
+    .footer { padding-block: 24px 32px; color: var(--muted); font-size: 0.875rem; }
+    .footer p { margin: 0; }
+    .back-to-top { display: inline-flex; align-items: center; min-height: 48px; }
+    @media print {
+      .page-actions, .back-to-top { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <input class="language-option" type="radio" name="language" id="language-vi" checked>
+  <input class="language-option" type="radio" name="language" id="language-en">
+  <div class="site">
+    <main id="top">
+      <h1 class="visually-hidden"><span lang="vi">Điều khoản và quyền riêng tư HighHRM</span><span lang="en">HighHRM Terms and Privacy</span></h1>
+      <div class="page-actions">
+        <div class="language-picker">
+          <label for="language-vi" lang="vi">Tiếng Việt</label>
+          <label for="language-en" lang="en">English</label>
+        </div>
+      </div>
+      <article class="document" id="privacy-policy" aria-labelledby="privacy-policy-title">
+        <header class="document-header">
+          <h2 id="privacy-policy-title"><span lang="vi">Chính sách Quyền riêng tư HighHRM</span><span lang="en">HighHRM Privacy Policy</span></h2>
+          <p class="meta">
+            <strong><span lang="vi">Đơn vị phát triển:</span><span lang="en">Developer:</span></strong>
+            <span lang="vi">Công ty Cổ phần Công nghệ Highnote (Highnote Technology Joint Stock Company)</span>
+            <span lang="en">Highnote Technology Joint Stock Company</span>
+          </p>
+          <p class="meta">
+            <strong><span lang="vi">Ứng dụng áp dụng:</span><span lang="en">Application:</span></strong>
+            HighHRM (Android: <code>com.highnote.highhrm</code> · iOS: <code>high.hrm.v2</code>)
+          </p>
+          <p class="meta">
+            <strong><span lang="vi">Cập nhật lần cuối:</span><span lang="en">Last updated:</span></strong>
+            <time datetime="2026-12-02"><span lang="vi">02/12/2026</span><span lang="en">December 2, 2026</span></time>
+          </p>
+        </header>
+        <div class="clause">
+          <div lang="vi">
+            <h3>1. Phạm vi áp dụng và vai trò xử lý dữ liệu</h3>
+            <p>Chính sách Quyền riêng tư này giải thích cách ứng dụng di động <strong>HighHRM</strong> thu thập, sử dụng, lưu trữ, bảo vệ và chia sẻ dữ liệu cá nhân khi bạn sử dụng ứng dụng.</p>
+            <p>HighHRM là ứng dụng quản trị nhân sự doanh nghiệp (B2B SaaS) do <strong>Công ty Cổ phần Công nghệ Highnote</strong> phát triển. Ứng dụng không hỗ trợ tự đăng ký tài khoản công khai; người dùng truy cập bằng <strong>mã công ty</strong> và <strong>tài khoản do tổ chức / người sử dụng lao động cấp</strong>.</p>
+            <ul>
+              <li><strong>Tổ chức / Doanh nghiệp của bạn (Bên kiểm soát dữ liệu):</strong> Quyết định mục đích, phạm vi dữ liệu nhân sự, phân quyền truy cập, thời hạn lưu trữ và xử lý các yêu cầu liên quan đến hồ sơ nhân sự trên hệ thống HRM của tổ chức.</li>
+              <li><strong>Công ty Cổ phần Công nghệ Highnote (Đơn vị phát triển / Bên xử lý dữ liệu):</strong> Cung cấp ứng dụng HighHRM, dịch vụ tra cứu máy chủ theo mã công ty, hạ tầng vận hành và ghi nhận sự cố kỹ thuật để duy trì tính ổn định, bảo mật của ứng dụng.</li>
+            </ul>
+
+            <div class="callout">
+              <p><strong>Cam kết minh bạch (Google Play &amp; Apple App Store):</strong></p>
+              <p>• HighHRM <strong>không</strong> hiển thị quảng cáo bên thứ ba và <strong>không</strong> bán dữ liệu cá nhân.</p>
+              <p>• HighHRM <strong>không</strong> truy cập hoặc thu thập mã định danh quảng cáo (<code>AD_ID</code> / <code>IDFA</code>) và <strong>không</strong> theo dõi người dùng trên ứng dụng hoặc website của bên thứ ba (<code>NSPrivacyTracking = false</code>).</p>
+              <p>• HighHRM <strong>không</strong> theo dõi vị trí nền (background location). Ứng dụng chỉ lấy vị trí thiết bị trong luồng chấm công khi ứng dụng đang mở.</p>
+              <p>• HighHRM <strong>không</strong> truy cập, thu thập, lưu trữ hoặc truyền mẫu sinh trắc học (Face ID hoặc vân tay).</p>
+            </div>
+          </div>
+          <div lang="en">
+            <h3>1. Scope and Data Processing Roles</h3>
+            <p>This Privacy Policy explains how the <strong>HighHRM</strong> mobile application collects, uses, stores, protects, and shares personal data when you use the app.</p>
+            <p>HighHRM is an enterprise human resources (B2B SaaS) application developed by <strong>Highnote Technology Joint Stock Company</strong>. Public self-registration is unavailable. Users access the app using a <strong>company code</strong> and an <strong>account issued by their employer or organization</strong>.</p>
+            <ul>
+              <li><strong>Your Employer / Organization (Data Controller):</strong> Determines the purposes and scope of HR data processing, access permissions, and retention periods. It handles requests concerning HR records on its HRM system.</li>
+              <li><strong>Highnote Technology Joint Stock Company (Developer / Data Processor):</strong> Provides the HighHRM mobile app, the company-code server lookup service, and the infrastructure and diagnostics used to keep the app stable and secure.</li>
+            </ul>
+
+            <div class="callout">
+              <p><strong>Key Privacy Commitments (Apple App Store &amp; Google Play):</strong></p>
+              <p>• HighHRM contains <strong>no third-party advertising</strong> and <strong>never sells personal data</strong>.</p>
+              <p>• HighHRM does <strong>not</strong> access or collect Advertising IDs (<code>AD_ID</code> / <code>IDFA</code>) and does <strong>not</strong> track users across third-party apps or websites (<code>NSPrivacyTracking = false</code>).</p>
+              <p>• HighHRM does <strong>not</strong> collect background location. The app retrieves device location only during the attendance flow while the app is in the foreground.</p>
+              <p>• HighHRM does <strong>not</strong> collect, access, store, or transmit biometric templates (Face ID / fingerprint).</p>
+            </div>
+          </div>
+        </div>
+        <div class="clause">
+          <div lang="vi">
+            <h3 id="privacy-policy-data-vi">2. Dữ liệu chúng tôi thu thập và mục đích sử dụng</h3>
+            <p>Hồ sơ, lịch làm việc và phiếu lương được cung cấp từ hệ thống HRM của tổ chức bạn. Bạn cung cấp thông tin khi đăng nhập, gửi đơn, cập nhật ảnh đại diện hoặc xác nhận chấm công. Ứng dụng và thiết bị tạo một số dữ liệu kỹ thuật, như mã thiết bị và báo cáo lỗi, để duy trì phiên, gửi thông báo và xử lý sự cố.</p>
+            <p>Khi bạn xác nhận chấm công, ảnh được tải lên kho lưu trữ do hệ thống HRM chỉ định. Tọa độ, độ chính xác vị trí và đường dẫn ảnh được gửi cùng lượt chấm công đến máy chủ của tổ chức. Ảnh chấm công và dữ liệu vị trí được xử lý riêng với Face ID hoặc vân tay dùng để đăng nhập.</p>
+            <div class="table-wrap">
+              <table role="table" aria-labelledby="privacy-policy-data-vi">
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th scope="col" role="columnheader">Nhóm dữ liệu</th>
+                    <th scope="col" role="columnheader">Chi tiết dữ liệu xử lý</th>
+                    <th scope="col" role="columnheader">Mục đích sử dụng</th>
+                    <th scope="col" role="columnheader">Bên nhận dữ liệu</th>
+                  </tr>
+                </thead>
+                <tbody role="rowgroup">
+                  <tr role="row">
+                    <th scope="row" role="rowheader">Tài khoản &amp; xác thực</th>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Chi tiết dữ liệu xử lý</span>Mã công ty, tên đăng nhập, mật khẩu (chỉ gửi để xác thực, không lưu bản rõ), mã phiên (access/refresh token), lịch sử đăng nhập.</td>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Mục đích sử dụng</span>Kết nối đúng máy chủ HRM của doanh nghiệp, xác thực đăng nhập, duy trì và bảo vệ phiên sử dụng.</td>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Bên nhận dữ liệu</span>Dịch vụ tra cứu của Highnote nhận mã công ty để tìm máy chủ. Thông tin xác thực được gửi tới máy chủ HRM của tổ chức.</td>
+                  </tr>
+                  <tr role="row">
+                    <th scope="row" role="rowheader">Hồ sơ nhân sự &amp; công việc</th>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Chi tiết dữ liệu xử lý</span>Thông tin cá nhân, liên hệ, ngày sinh, phòng ban, chức danh, hợp đồng lao động, bảo hiểm, quyết định nhân sự, lịch làm việc, bảng công, phiếu lương, đơn nghỉ phép, tăng ca, công tác, cơm ca và thông báo nội bộ.</td>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Mục đích sử dụng</span>Cung cấp đầy đủ nghiệp vụ nhân sự theo phân quyền của doanh nghiệp. Một số thông tin (như sinh nhật) có thể hiển thị nội bộ theo cấu hình doanh nghiệp.</td>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Bên nhận dữ liệu</span>Chỉ trong hệ thống HRM của doanh nghiệp bạn và người có thẩm quyền (HR, quản lý, quản trị viên).</td>
+                  </tr>
+                  <tr role="row">
+                    <th scope="row" role="rowheader">Ảnh chấm công (Camera)</th>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Chi tiết dữ liệu xử lý</span>Ảnh chụp từ camera khi bạn chủ động thực hiện chấm công vào/ra.</td>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Mục đích sử dụng</span>Ghi nhận lượt chấm công; bộ phận nhân sự được phân quyền có thể xem ảnh khi cần để xác minh lượt chấm công, hỗ trợ phát hiện giả mạo hoặc chấm công hộ theo quy định của doanh nghiệp.</td>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Bên nhận dữ liệu</span>Ảnh được tải qua HTTPS lên kho lưu trữ do hệ thống HRM của doanh nghiệp chỉ định. Nhân sự, quản lý hoặc quản trị viên chỉ có thể xem ảnh theo quyền do doanh nghiệp cấp; nhà cung cấp hạ tầng lưu trữ xử lý dữ liệu để cung cấp dịch vụ theo thỏa thuận với bên quản lý hệ thống.</td>
+                  </tr>
+                  <tr role="row">
+                    <th scope="row" role="rowheader">Vị trí chấm công (GPS)</th>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Chi tiết dữ liệu xử lý</span>Tọa độ địa lý (kinh độ, vĩ độ) và độ chính xác vị trí khi ứng dụng đang mở trong luồng chấm công (foreground).</td>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Mục đích sử dụng</span>Xác nhận địa điểm chấm công hợp lệ và hiển thị bản đồ địa điểm làm việc khi bạn yêu cầu.</td>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Bên nhận dữ liệu</span>Gửi về máy chủ HRM của doanh nghiệp; Google Maps xử lý dữ liệu bản đồ khi bạn mở màn hình bản đồ.</td>
+                  </tr>
+                  <tr role="row">
+                    <th scope="row" role="rowheader">Ảnh đại diện &amp; quét mã QR</th>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Chi tiết dữ liệu xử lý</span>Ảnh đại diện bạn chủ động chọn qua trình chọn ảnh hệ thống hoặc chụp bằng camera; nội dung mã QR khi bạn quét mã kết nối công ty hoặc xác nhận cơm ca.</td>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Mục đích sử dụng</span>Cập nhật ảnh hồ sơ cá nhân, kết nối nhanh máy chủ công ty hoặc xác nhận nhận suất ăn ca.</td>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Bên nhận dữ liệu</span>Hệ thống HRM của doanh nghiệp (ảnh đại diện, QR cơm ca) hoặc dịch vụ tra cứu công ty (QR kết nối).</td>
+                  </tr>
+                  <tr role="row">
+                    <th scope="row" role="rowheader">Sinh trắc học trên thiết bị</th>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Chi tiết dữ liệu xử lý</span>Chỉ nhận kết quả xác thực thành công/thất bại từ hệ điều hành (Face ID / Touch ID / Vân tay).</td>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Mục đích sử dụng</span>Sau khi hệ điều hành xác thực thành công, ứng dụng có thể dùng mã làm mới phiên đã lưu để đăng nhập lại với máy chủ HRM.</td>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Bên nhận dữ liệu</span>Không thu thập, không lưu trữ và không truyền mẫu sinh trắc học ra khỏi thiết bị.</td>
+                  </tr>
+                  <tr role="row">
+                    <th scope="row" role="rowheader">Thông tin thiết bị &amp; chẩn đoán lỗi</th>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Chi tiết dữ liệu xử lý</span>Mã thiết bị do ứng dụng tạo, hãng/mẫu thiết bị, phiên bản hệ điều hành và mã nhận thông báo đẩy (FCM/APNs). Nếu bạn bật gửi báo cáo lỗi, báo cáo gồm loại lỗi Dart/Flutter, vị trí lỗi trong mã và thông tin phiên bản ứng dụng.</td>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Mục đích sử dụng</span>Gửi thông báo nghiệp vụ, quản lý thiết bị đăng nhập và chẩn đoán lỗi khi bạn chọn gửi báo cáo.</td>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Bên nhận dữ liệu</span>Máy chủ HRM của tổ chức quản lý thiết bị đăng nhập, Firebase Cloud Messaging chuyển thông báo đẩy và Sentry nhận báo cáo lỗi khi bạn đồng ý.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div lang="en">
+            <h3 id="privacy-policy-data-en">2. Data We Collect and How We Use It</h3>
+            <p>Your organization’s HRM system supplies personnel records, work schedules, and payslips. You provide information when you sign in, submit an HR request, update your profile photo, or confirm an attendance record. The app and device generate certain technical data, such as a device identifier and crash reports, to maintain sessions, deliver notifications, and diagnose errors.</p>
+            <p>When you confirm an attendance record, the photo is uploaded to storage designated by the HRM system. The photo link, coordinates, and location accuracy are submitted with the attendance record to your organization’s server. Attendance photos and location data are processed separately from Face ID or fingerprint sign-in.</p>
+            <div class="table-wrap">
+              <table role="table" aria-labelledby="privacy-policy-data-en">
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th scope="col" role="columnheader">Data Category</th>
+                    <th scope="col" role="columnheader">Specific Data Processed</th>
+                    <th scope="col" role="columnheader">Purpose</th>
+                    <th scope="col" role="columnheader">Data Recipients</th>
+                  </tr>
+                </thead>
+                <tbody role="rowgroup">
+                  <tr role="row">
+                    <th scope="row" role="rowheader">Account &amp; Authentication</th>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Specific Data Processed</span>Company code, username, password (sent only for authentication and not stored in plaintext), access and refresh tokens, and sign-in history.</td>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Purpose</span>Locate your organization’s HRM server, authenticate sign-in, maintain and protect active sessions.</td>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Data Recipients</span>Highnote’s lookup service receives the company code to find the server. Sign-in credentials go to your organization’s HRM server.</td>
+                  </tr>
+                  <tr role="row">
+                    <th scope="row" role="rowheader">Personnel &amp; Work Records</th>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Specific Data Processed</span>Personal and contact details, date of birth, department, job title, employment contracts, insurance records, personnel decisions, work schedules, timesheets, payslips, leave, overtime, business trip and shift meal requests, and internal notifications.</td>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Purpose</span>Provide HR features according to your organization’s access permissions. Certain details, such as birthdays, may be visible internally depending on your organization’s settings.</td>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Data Recipients</span>Your organization’s HRM system and authorized personnel (HR, managers, administrators).</td>
+                  </tr>
+                  <tr role="row">
+                    <th scope="row" role="rowheader">Attendance Photos (Camera)</th>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Specific Data Processed</span>Photo captured by the camera when you explicitly initiate an attendance check-in/check-out.</td>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Purpose</span>Record attendance; authorized HR staff may review the photo when needed to verify an attendance record and help detect impersonation or check-ins on another person's behalf, in accordance with your employer’s attendance policy.</td>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Data Recipients</span>Uploaded over HTTPS to storage designated by your organization's HRM system. HR staff, managers, or administrators can view photos only according to permissions granted by your organization; the storage infrastructure provider processes the data to provide its service under its agreement with the system operator.</td>
+                  </tr>
+                  <tr role="row">
+                    <th scope="row" role="rowheader">Attendance Location (GPS)</th>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Specific Data Processed</span>Geographic coordinates (latitude, longitude) and accuracy reading while the app is open on the attendance screen.</td>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Purpose</span>Verify that the check-in location is valid and display the workplace map on request.</td>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Data Recipients</span>Your organization’s HRM server; Google Maps processes map tile requests when you open the map view.</td>
+                  </tr>
+                  <tr role="row">
+                    <th scope="row" role="rowheader">Profile Photos &amp; QR Codes</th>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Specific Data Processed</span>Profile picture you select via the system photo picker or capture with the camera; QR code content scanned to connect your company or verify a shift meal.</td>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Purpose</span>Update your employee avatar, connect to your company’s HRM server, or confirm shift meal pickup.</td>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Data Recipients</span>Your organization’s HRM server (avatar, meal QR) or Highnote activation service (company QR).</td>
+                  </tr>
+                  <tr role="row">
+                    <th scope="row" role="rowheader">Device Biometrics</th>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Specific Data Processed</span>Boolean pass/fail authentication result returned by the OS (Face ID / Touch ID / Android Biometrics).</td>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Purpose</span>After successful device authentication, the app can use the stored refresh token to sign back in to the HRM server.</td>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Data Recipients</span>Biometric templates stay strictly inside the device OS enclave and are never shared or transmitted.</td>
+                  </tr>
+                  <tr role="row">
+                    <th scope="row" role="rowheader">Device &amp; Diagnostics</th>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Specific Data Processed</span>App-generated device identifier, device make/model, OS version, and push notification token (FCM/APNs). If you turn on error reporting, reports include the type of Dart/Flutter error, its location in the code, and app version information.</td>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Purpose</span>Deliver HR notifications, manage devices used to sign in, and diagnose errors when you choose to send reports.</td>
+                    <td role="cell"><span class="cell-label" aria-hidden="true">Data Recipients</span>Your organization’s HRM server manages sign-in devices, Firebase Cloud Messaging delivers push notifications, and Sentry receives error reports if you consent.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="clause">
+          <div lang="vi">
+            <h3>3. Quyền truy cập trên thiết bị (Permissions)</h3>
+            <ul>
+              <li><strong>Camera:</strong> Chỉ kích hoạt khi bạn chụp ảnh chấm công, chụp ảnh đại diện hoặc quét mã QR.</li>
+              <li><strong>Vị trí khi đang dùng ứng dụng (Location When In Use):</strong> Dùng để lấy vị trí thiết bị khi chấm công. Bản đồ địa điểm làm việc hiển thị tọa độ của địa điểm do tổ chức cung cấp.</li>
+              <li><strong>Thư viện ảnh (Photo Picker):</strong> Chỉ đọc đúng bức ảnh bạn chủ động chọn để cập nhật ảnh đại diện; không quét toàn bộ thư viện ảnh.</li>
+              <li><strong>Sinh trắc học (Face ID / vân tay):</strong> Đăng nhập bằng sinh trắc học là tùy chọn. Bạn có thể dùng mật khẩu để đăng nhập.</li>
+              <li><strong>Thông báo (Notifications):</strong> Tùy chọn; dùng để nhận thông báo duyệt đơn, bảng công, thông báo nội bộ từ doanh nghiệp.</li>
+            </ul>
+            <p>Bạn có thể rút lại bất kỳ quyền nào trong phần <em>Cài đặt</em> của thiết bị. Việc rút quyền chỉ ảnh hưởng đến chức năng tương ứng (ví dụ: không thể chấm công bằng ảnh/vị trí nếu tắt quyền Camera hoặc Vị trí).</p>
+          </div>
+          <div lang="en">
+            <h3>3. Device Permissions</h3>
+            <ul>
+              <li><strong>Camera:</strong> Used only when you take an attendance photo, take a profile photo, or scan a QR code.</li>
+              <li><strong>Location (When In Use):</strong> Used to obtain your device’s location during the attendance flow. The workplace map shows site coordinates provided by your organization.</li>
+              <li><strong>Photos (System Photo Picker):</strong> The app accesses only the photo you select for your profile picture and does not scan your photo library.</li>
+              <li><strong>Biometrics (Face ID / Fingerprint):</strong> Biometric sign-in is optional. You can sign in with your password.</li>
+              <li><strong>Notifications:</strong> Optional. Used for HR request approvals, timesheet updates, and internal company announcements.</li>
+            </ul>
+            <p>You can revoke permissions in your device settings. This affects only the features that rely on them. For example, turning off camera or location access prevents photo-and-location attendance.</p>
+          </div>
+        </div>
+        <div class="clause">
+          <div lang="vi">
+            <h3>4. Chia sẻ dữ liệu và nhà cung cấp dịch vụ bên thứ ba</h3>
+            <p>Chúng tôi không bán, cho thuê hay trao đổi dữ liệu cá nhân của bạn. Dữ liệu được chia sẻ với các bên dưới đây để vận hành ứng dụng hoặc cung cấp cho cơ quan có thẩm quyền khi pháp luật yêu cầu.</p>
+            <ul>
+              <li><strong>Hệ thống HRM và kho lưu trữ của tổ chức bạn:</strong> Tiếp nhận dữ liệu xác thực, hồ sơ nhân sự, đơn từ, ảnh và tọa độ chấm công theo hợp đồng giữa tổ chức bạn và Highnote.</li>
+              <li><strong>Firebase Cloud Messaging:</strong> Hỗ trợ gửi thông báo đẩy.</li>
+              <li><strong>Sentry:</strong> Nhận báo cáo lỗi Dart/Flutter khi bạn đồng ý. Báo cáo không chứa mã xác thực, ảnh chấm công hoặc hồ sơ nhân sự. Tùy chọn mặc định tắt. Bạn có thể thay đổi lựa chọn bất cứ lúc nào tại <strong>Cài đặt → Gửi báo cáo lỗi</strong>.</li>
+              <li><strong>Google Maps Platform:</strong> Hiển thị bản đồ khi bạn mở màn hình xem vị trí chấm công hoặc địa điểm làm việc.</li>
+              <li><strong>Cơ quan nhà nước có thẩm quyền:</strong> Khi có yêu cầu hợp pháp theo quy định của pháp luật Việt Nam.</li>
+            </ul>
+            <p><strong>Nơi xử lý dữ liệu.</strong> Hồ sơ nhân sự và ảnh chấm công được xử lý trên máy chủ và kho lưu trữ do tổ chức của bạn chỉ định. Các dịch vụ thông báo, chẩn đoán và bản đồ có thể xử lý dữ liệu tại các quốc gia khác, tùy theo cấu hình triển khai và hạ tầng của nhà cung cấp. Khi có chuyển dữ liệu cá nhân xuyên biên giới, bên thực hiện việc chuyển dữ liệu có trách nhiệm thực hiện các nghĩa vụ theo pháp luật áp dụng. Bạn có thể liên hệ đầu mối ở mục 9 để hỏi về nơi xử lý dữ liệu.</p>
+            <p>Các nhà cung cấp xử lý dữ liệu cá nhân thay mặt Highnote phải sử dụng dữ liệu trong phạm vi dịch vụ được giao và bảo vệ dữ liệu ở mức tương đương hoặc cao hơn mức nêu trong Chính sách này và mức pháp luật yêu cầu.</p>
+          </div>
+          <div lang="en">
+            <h3>4. Data Sharing and Third-Party Service Providers</h3>
+            <p>We do not sell, rent, or trade your personal data. Data is shared with the parties below to operate the app or disclosed to competent authorities when required by law.</p>
+            <ul>
+              <li><strong>Your Organization’s HRM Server &amp; Storage:</strong> Receives authentication data, HR records, requests, attendance photos, and check-in coordinates under the agreement between your organization and Highnote.</li>
+              <li><strong>Firebase Cloud Messaging:</strong> Delivers push notifications.</li>
+              <li><strong>Sentry:</strong> Receives Dart/Flutter error reports if you consent. Reports exclude authentication tokens, attendance photos, and HR records. Reporting is off by default. You can change your choice at any time under <strong>Settings → Send error reports</strong>.</li>
+              <li><strong>Google Maps Platform:</strong> Renders maps when you open the workplace or check-in location view.</li>
+              <li><strong>Competent Authorities:</strong> Receive data in response to a lawful request under Vietnamese law.</li>
+            </ul>
+            <p><strong>Where data is processed.</strong> Personnel records and attendance photos are processed on the servers and storage designated by your organization. Notification, diagnostic, and mapping services may process data in other countries depending on the deployment configuration and the provider’s infrastructure. If personal data is transferred across borders, the party making the transfer is responsible for meeting applicable legal requirements. Use the contact details in section 9 to ask where your data is processed.</p>
+            <p>Service providers that process personal data on Highnote’s behalf must use it within the scope of the services assigned to them and protect it at least as rigorously as required by this Policy and applicable law.</p>
+          </div>
+        </div>
+        <div class="clause">
+          <div lang="vi">
+            <h3>5. Bảo mật dữ liệu</h3>
+            <ul>
+              <li>Toàn bộ kết nối mạng giữa ứng dụng với dịch vụ kích hoạt, máy chủ HRM và dịch vụ lưu trữ ảnh đều bắt buộc mã hóa qua giao thức <strong>HTTPS/TLS</strong> (không cho phép truyền tải cleartext).</li>
+              <li>Mã truy cập và mã làm mới phiên được lưu trong vùng lưu trữ bảo mật của hệ điều hành (<strong>iOS Keychain</strong> / <strong>Android Encrypted Storage</strong>).</li>
+              <li>Trên Android, ứng dụng tắt sao lưu tự động dữ liệu ứng dụng bằng cấu hình <code>allowBackup="false"</code>.</li>
+              <li>Khi bạn đăng xuất hoặc đổi máy chủ công ty, ứng dụng xóa mã phiên và hồ sơ lưu tạm trên thiết bị.</li>
+              <li>Tổ chức của bạn quản lý quyền xem hồ sơ, phiếu lương và ảnh chấm công theo vai trò được cấp. Nếu nghi ngờ tài khoản bị sử dụng trái phép hoặc dữ liệu bị lộ, hãy báo cho quản trị viên của tổ chức hoặc gửi email đến <a href="mailto:support@highnote.vn">support@highnote.vn</a>.</li>
+            </ul>
+          </div>
+          <div lang="en">
+            <h3>5. Data Security</h3>
+            <ul>
+              <li>All network traffic to the activation service, HRM server, and photo upload endpoints enforces <strong>HTTPS/TLS</strong> encryption (cleartext traffic is disabled).</li>
+              <li>Session and refresh tokens are stored in OS-protected secure storage (<strong>iOS Keychain</strong> and <strong>Android Encrypted Storage</strong>).</li>
+              <li>On Android, the app disables automatic app data backup through the <code>allowBackup="false"</code> setting.</li>
+              <li>When you sign out or change company servers, the app clears local session tokens and cached profile details.</li>
+              <li>Your organization manages access to personnel records, payslips, and attendance photos through assigned roles. If you suspect unauthorized use of your account or exposure of personal data, notify your organization’s administrator or email <a href="mailto:support@highnote.vn">support@highnote.vn</a>.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="clause">
+          <div lang="vi">
+            <h3>6. Thời hạn lưu trữ dữ liệu</h3>
+            <ul>
+              <li><strong>Dữ liệu nhân sự, chấm công, bảng công, phiếu lương:</strong> Do tổ chức của bạn quản lý và lưu giữ theo quy chế nội bộ cũng như thời hạn lưu trữ bắt buộc của pháp luật lao động, kế toán và bảo hiểm xã hội.</li>
+              <li><strong>Ảnh chấm công:</strong> Thời hạn lưu trữ do doanh nghiệp cấu hình theo chính sách của mình và pháp luật áp dụng. Để biết thời hạn cụ thể hoặc cách xử lý ảnh khi hết thời hạn, vui lòng liên hệ bộ phận nhân sự hoặc quản trị viên của doanh nghiệp.</li>
+              <li><strong>Dữ liệu phiên trên thiết bị:</strong> Mã phiên và hồ sơ lưu tạm được lưu để duy trì hoặc khôi phục phiên đăng nhập, và được xóa khi bạn đăng xuất hoặc đổi máy chủ công ty.</li>
+              <li><strong>Báo cáo lỗi (Sentry):</strong> Thời hạn lưu phụ thuộc vào cấu hình dự án. Bạn có thể liên hệ Highnote để hỏi về thời hạn áp dụng.</li>
+            </ul>
+          </div>
+          <div lang="en">
+            <h3>6. Data Retention</h3>
+            <ul>
+              <li><strong>HR, Attendance, Timesheet &amp; Payroll Records:</strong> Managed and retained by your organization in accordance with its policies and the retention periods required under applicable labor, accounting, and social insurance laws.</li>
+              <li><strong>Attendance Photos:</strong> The retention period is configured by your organization in accordance with its policies and applicable law. Contact your organization's HR team or administrator for the applicable period and how photos are handled when it ends.</li>
+              <li><strong>On-device session data:</strong> Session tokens and cached profile details are stored to maintain or restore sign-in and cleared when you sign out or change company servers.</li>
+              <li><strong>Error reports (Sentry):</strong> Retention depends on the project settings. Contact Highnote for the applicable retention period.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="clause" id="account-deletion">
+          <div lang="vi">
+            <h3>7. Quản lý tài khoản và yêu cầu liên quan đến dữ liệu</h3>
+            <div class="callout">
+              <p>Ứng dụng HighHRM sử dụng tài khoản do tổ chức của bạn cấp và quản trị. Bạn không thể tự tạo tài khoản, xóa tài khoản hoặc xóa dữ liệu trên máy chủ từ ứng dụng.</p>
+            </div>
+            <ul>
+              <li><strong>Ngừng quyền truy cập.</strong> Liên hệ bộ phận nhân sự hoặc quản trị viên HRM của tổ chức để đề nghị vô hiệu hóa tài khoản. Vô hiệu hóa sẽ chặn quyền truy cập, còn hồ sơ trên máy chủ vẫn được quản lý theo quy định lưu trữ áp dụng.</li>
+              <li><strong>Quyền đối với dữ liệu cá nhân.</strong> Để thực hiện các quyền nêu tại mục 8, bao gồm quyền yêu cầu xóa khi pháp luật cho phép, hãy liên hệ tổ chức đang quản lý hồ sơ hoặc gửi câu hỏi về quyền riêng tư đến <a href="mailto:support@highnote.vn">support@highnote.vn</a>. Khi liên hệ, hãy nêu tên tổ chức hoặc mã công ty, mã nhân viên hoặc tên đăng nhập và dữ liệu liên quan. Không gửi mật khẩu.</li>
+              <li><strong>Hồ sơ cần lưu giữ.</strong> Tổ chức của bạn có thể phải lưu chứng từ lao động, bảng công, bảng lương hoặc hồ sơ bảo hiểm theo thời hạn luật định. Hãy liên hệ tổ chức để biết căn cứ và thời hạn lưu đối với hồ sơ cụ thể.</li>
+              <li><strong>Dữ liệu trên thiết bị.</strong> Đăng xuất sẽ xóa mã phiên và hồ sơ lưu tạm trên thiết bị. Dữ liệu đã lưu trên máy chủ vẫn được giữ khi bạn đăng xuất hoặc gỡ ứng dụng.</li>
+            </ul>
+          </div>
+          <div lang="en">
+            <h3>7. Account Management and Personal Data Requests</h3>
+            <div class="callout">
+              <p>HighHRM uses accounts issued and managed by your organization. You cannot create or delete an account or delete data stored on the server from within the app.</p>
+            </div>
+            <ul>
+              <li><strong>Ending access.</strong> Contact your organization’s HR team or HRM administrator to request account deactivation. Deactivation blocks access. Server records remain subject to applicable retention requirements.</li>
+              <li><strong>Personal data rights.</strong> To exercise the rights described in section 8, including requesting deletion where permitted by law, contact the organization that manages your records or send privacy inquiries to <a href="mailto:support@highnote.vn">support@highnote.vn</a>. Include your organization name or company code, employee ID or username, and the data concerned. Do not send your password.</li>
+              <li><strong>Records subject to retention.</strong> Your organization may have to retain employment, timekeeping, payroll, or social insurance records for statutory periods. Contact your organization for the basis and retention period for a specific record.</li>
+              <li><strong>Data on your device.</strong> Signing out clears session tokens and cached profile details from your device. Data already stored on the server remains there if you sign out or uninstall the app.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="clause">
+          <div lang="vi">
+            <h3>8. Quyền của chủ thể dữ liệu và bảo vệ trẻ em</h3>
+            <p>Theo pháp luật áp dụng, bạn có thể yêu cầu thông tin về việc xử lý dữ liệu, truy cập hoặc được cung cấp dữ liệu của mình, yêu cầu chỉnh sửa, xóa, hạn chế hoặc phản đối việc xử lý. Bạn có thể rút lại sự đồng ý đối với hoạt động xử lý dựa trên sự đồng ý, cũng như khiếu nại, tố cáo, khởi kiện hoặc yêu cầu bồi thường thiệt hại theo quy định.</p>
+            <p>Để thực hiện quyền, hãy liên hệ bộ phận nhân sự, quản trị viên HRM hoặc <a href="mailto:support@highnote.vn">support@highnote.vn</a>. Nêu mã công ty, tên đăng nhập hoặc mã nhân viên, dữ liệu liên quan và nội dung yêu cầu. Highnote hoặc tổ chức của bạn có thể cần xác minh danh tính trước khi cung cấp hoặc thay đổi dữ liệu. Yêu cầu xóa thực hiện theo <a href="#account-deletion">mục 7</a>.</p>
+            <p>Bạn có thể tắt quyền camera hoặc vị trí trong cài đặt thiết bị. Thao tác này giới hạn việc truy cập tiếp theo từ thiết bị và có thể làm gián đoạn chức năng chấm công. Để rút lại sự đồng ý đối với hoạt động xử lý hoặc yêu cầu xử lý dữ liệu đã lưu, hãy dùng các kênh liên hệ trên. Việc rút lại sự đồng ý không làm mất hiệu lực của hoạt động xử lý hợp pháp trước đó. Dữ liệu có thể tiếp tục được lưu hoặc xử lý nếu pháp luật yêu cầu hoặc cho phép.</p>
+            <p><strong>Dữ liệu trẻ em.</strong> HighHRM phục vụ người lao động được tổ chức cấp tài khoản và không hướng tới trẻ em. Nếu bạn cho rằng dữ liệu trẻ em đã được cung cấp ngoài phạm vi hợp pháp, hãy báo cho tổ chức hoặc Highnote để xác minh và xử lý.</p>
+            <p><strong>Văn bản tham chiếu.</strong> <a href="https://vanban.chinhphu.vn/?docid=214590&amp;pageid=27160">Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</a> và <a href="https://vanban.chinhphu.vn/default.aspx?docid=216387&amp;pageid=27160">Nghị định 356/2025/NĐ-CP</a>.</p>
+          </div>
+          <div lang="en">
+            <h3>8. Your Privacy Rights &amp; Children’s Privacy</h3>
+            <p>Under applicable law, you may ask how your personal data is processed, access or obtain your data, or request correction, deletion, or restriction of processing. You may also object to processing, withdraw consent for consent-based processing, file a complaint or report, bring a legal action, or seek compensation as provided by law.</p>
+            <p>To exercise these rights, contact your HR team, HRM administrator, or <a href="mailto:support@highnote.vn">support@highnote.vn</a>. Include your company code, username or employee ID, the data concerned, and what you are requesting. Highnote or your organization may need to verify your identity before providing or changing data. For deletion requests, see <a href="#account-deletion">section 7</a>.</p>
+            <p>You can turn off camera or location access in your device settings. This limits future access from your device and may affect attendance features. To withdraw consent for processing or make a request about data already held, use the contact routes above. Withdrawing consent does not affect the lawfulness of earlier processing. Data may still be retained or processed where required or permitted by law.</p>
+            <p><strong>Children’s data.</strong> HighHRM serves workers whose accounts are issued by their organizations and is not directed to children. If you believe a child’s data was provided outside a lawful scope, contact your organization or Highnote so it can be verified and addressed.</p>
+            <p><strong>Legal references.</strong> <a href="https://vanban.chinhphu.vn/?docid=214590&amp;pageid=27160">Vietnam’s Law on Personal Data Protection No. 91/2025/QH15</a> and <a href="https://vanban.chinhphu.vn/default.aspx?docid=216387&amp;pageid=27160">Decree 356/2025/ND-CP</a>.</p>
+          </div>
+        </div>
+        <div class="clause">
+          <div lang="vi">
+            <h3>9. Thay đổi chính sách và thông tin liên hệ</h3>
+            <p>Chúng tôi có thể cập nhật Chính sách Quyền riêng tư này khi cách xử lý dữ liệu, tính năng hoặc quy định pháp luật thay đổi. Bản mới và ngày cập nhật được đăng tại trang này. Khi pháp luật yêu cầu, chúng tôi sẽ thông báo về thay đổi hoặc xin lại sự đồng ý trước khi xử lý dữ liệu theo nội dung mới.</p>
+            <ul>
+              <li><strong>Đơn vị phát triển:</strong> Công ty Cổ phần Công nghệ Highnote</li>
+              <li><strong>Email hỗ trợ &amp; bảo mật dữ liệu:</strong> <a href="mailto:support@highnote.vn">support@highnote.vn</a></li>
+              <li><strong>Website:</strong> <a href="https://highnote.vn">https://highnote.vn</a></li>
+            </ul>
+          </div>
+          <div lang="en">
+            <h3>9. Policy Updates &amp; Contact Us</h3>
+            <p>We may update this Privacy Policy when data processing, product features, or legal requirements change. We publish the revised policy and its revision date on this page. Where legally required, we will notify you of changes or obtain consent again before processing data under the revised terms.</p>
+            <ul>
+              <li><strong>Developer:</strong> Highnote Technology Joint Stock Company</li>
+              <li><strong>Support &amp; Privacy Contact:</strong> <a href="mailto:support@highnote.vn">support@highnote.vn</a></li>
+              <li><strong>Website:</strong> <a href="https://highnote.vn">https://highnote.vn</a></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+      <article class="document" id="terms-of-service" aria-labelledby="terms-of-service-title">
+        <header class="document-header">
+          <h2 id="terms-of-service-title"><span lang="vi">Điều khoản sử dụng HighHRM</span><span lang="en">HighHRM Terms of Service</span></h2>
+          <div lang="vi">
+            <p class="meta"><strong>Đơn vị cung cấp:</strong> Công ty Cổ phần Công nghệ Highnote (Highnote Technology Joint Stock Company)</p>
+            <p class="meta"><strong>Ứng dụng áp dụng:</strong> HighHRM (Android &amp; iOS)</p>
+            <p class="meta"><strong>Hiệu lực từ:</strong> <time datetime="2026-12-01">01/12/2026</time> · <strong>Cập nhật lần cuối:</strong> <time datetime="2026-12-02">02/12/2026</time></p>
+          </div>
+          <div lang="en">
+            <p class="meta"><strong>Provider:</strong> Highnote Technology Joint Stock Company</p>
+            <p class="meta"><strong>Application:</strong> HighHRM (Android &amp; iOS)</p>
+            <p class="meta"><strong>Effective:</strong> <time datetime="2026-12-01">December 1, 2026</time> · <strong>Last updated:</strong> <time datetime="2026-12-02">December 2, 2026</time></p>
+          </div>
+        </header>
+        <div class="clause">
+          <div lang="vi">
+            <h3>1. Chấp thuận Điều khoản</h3>
+            <p>Khi sử dụng ứng dụng di động <strong>HighHRM</strong>, bạn đồng ý tuân thủ các Điều khoản sử dụng này. Nếu bạn không đồng ý, vui lòng ngừng sử dụng ứng dụng. <a href="#privacy-policy">Chính sách Quyền riêng tư HighHRM</a> giải thích cách xử lý dữ liệu cá nhân. Khi pháp luật yêu cầu sự đồng ý cho một hoạt động xử lý dữ liệu, sự đồng ý đó được thực hiện riêng.</p>
+          </div>
+          <div lang="en">
+            <h3>1. Acceptance of Terms</h3>
+            <p>By using the <strong>HighHRM</strong> mobile app, you agree to these Terms of Service. If you do not agree, please stop using the app. The <a href="#privacy-policy">HighHRM Privacy Policy</a> explains how personal data is processed. Where the law requires consent for a processing activity, that consent is obtained separately.</p>
+          </div>
+        </div>
+        <div class="clause">
+          <div lang="vi">
+            <h3>2. Mô hình cung cấp dịch vụ và điều kiện tài khoản</h3>
+            <ul>
+              <li>HighHRM là ứng dụng quản trị nhân sự dành cho doanh nghiệp (B2B SaaS). Tài khoản đăng nhập, mã công ty và phạm vi chức năng được <strong>tổ chức / người sử dụng lao động của bạn</strong> cấp phát và quản trị trên cơ sở thỏa thuận dịch vụ giữa tổ chức đó và Công ty Cổ phần Công nghệ Highnote.</li>
+              <li>Ứng dụng di động không có chức năng tự đăng ký hoặc tạo tài khoản. Để được cấp hoặc thay đổi quyền truy cập, vui lòng liên hệ Bộ phận Nhân sự hoặc quản trị viên của tổ chức bạn.</li>
+              <li>Ứng dụng không cung cấp giao dịch mua hàng trong ứng dụng (In-App Purchase) hoặc gói đăng ký cá nhân trên App Store / Google Play; toàn bộ chi phí bản quyền (nếu có) được thanh toán trực tiếp theo hợp đồng doanh nghiệp giữa tổ chức của bạn và Highnote.</li>
+              <li>Bạn cam kết bảo mật thông tin đăng nhập, mã công ty và không chia sẻ tài khoản cho người khác. Mọi thao tác phát sinh từ phiên đăng nhập hợp lệ của bạn được coi là do chính bạn thực hiện.</li>
+              <li>Tính năng có thể khác nhau theo cấu hình hệ thống HRM và quyền do tổ chức cấp. Phạm vi triển khai, phí dịch vụ và hỗ trợ kỹ thuật cho tổ chức được quy định trong hợp đồng riêng giữa tổ chức và Highnote.</li>
+            </ul>
+          </div>
+          <div lang="en">
+            <h3>2. Enterprise SaaS Scope &amp; Account Eligibility</h3>
+            <ul>
+              <li>HighHRM is an enterprise human resources (B2B SaaS) application. Accounts, company codes, and feature permissions are issued and managed by <strong>your employer or organization</strong> under its service agreement with Highnote Technology Joint Stock Company.</li>
+              <li>The mobile application does not offer self-registration or account creation. Contact your organization's HR team or administrator to obtain or change access.</li>
+              <li>HighHRM does not offer in-app purchases or personal subscriptions through the App Store or Google Play. Any licensing fees are paid directly under the enterprise agreement between your organization and Highnote.</li>
+              <li>You agree to keep your sign-in details and company code secure and to keep your account for your own use. Actions taken in your authenticated session are treated as actions you performed.</li>
+              <li>Available features may vary with the HRM configuration and permissions your organization grants. The scope of deployment, service fees, and technical support for your organization are set out in its separate agreement with Highnote.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="clause">
+          <div lang="vi">
+            <h3>3. Quyền sử dụng hợp pháp và hành vi bị nghiêm cấm</h3>
+            <p>Highnote cấp cho bạn quyền sử dụng không độc quyền, không thể chuyển nhượng và có thể thu hồi để sử dụng ứng dụng HighHRM phục vụ công việc nhân sự nội bộ tại tổ chức của bạn. Bạn đồng ý <strong>không</strong> thực hiện các hành vi sau:</p>
+            <ul>
+              <li>Giả mạo vị trí địa lý (GPS spoofing), giả mạo ảnh chấm công, chấm công hộ hoặc can thiệp làm sai lệch dữ liệu chấm công, đơn từ, suất ăn ca.</li>
+              <li>Sử dụng thiết bị đã can thiệp hệ thống trái phép để vượt qua cơ chế bảo mật, dịch ngược (reverse engineering), tháo rời mã nguồn, sao chép hoặc khai thác lỗ hổng của ứng dụng và máy chủ HRM.</li>
+              <li>Truy cập trái phép vào dữ liệu nhân sự, phiếu lương hoặc thông tin cá nhân của nhân viên khác ngoài phạm vi quyền được tổ chức cấp.</li>
+              <li>Tải lên nội dung vi phạm pháp luật, mã độc hoặc nội dung gây ảnh hưởng đến an toàn hệ thống.</li>
+            </ul>
+          </div>
+          <div lang="en">
+            <h3>3. License and Prohibited Conduct</h3>
+            <p>Highnote grants you a non-exclusive, non-transferable, revocable license to use HighHRM for internal HR work within your organization. You agree <strong>not</strong> to:</p>
+            <ul>
+              <li>Spoof GPS locations, falsify attendance photos, check in for another person, or tamper with attendance, HR request, or shift meal records.</li>
+              <li>Use an unauthorized modified device to bypass security controls, or reverse engineer, disassemble, copy, or exploit vulnerabilities in the app or HRM servers.</li>
+              <li>Access other employees’ personnel records, payslips, or personal information beyond the permissions granted by your organization.</li>
+              <li>Upload unlawful content, malware, or content that compromises system security.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="clause">
+          <div lang="vi">
+            <h3>4. Chấm công bằng ảnh, vị trí và quyền riêng tư</h3>
+            <p>Một số tính năng của HighHRM (như chấm công di động, cập nhật ảnh đại diện, quét mã QR) yêu cầu bạn cấp quyền Camera, Vị trí khi dùng ứng dụng hoặc Thư viện ảnh. Việc thu thập và xử lý các dữ liệu này tuân thủ nghiêm ngặt <strong>Chính sách Quyền riêng tư HighHRM</strong> và quy chế lao động nội bộ của tổ chức bạn.</p>
+            <p>Ảnh chấm công được gửi đến hệ thống HRM của tổ chức để ghi nhận lượt chấm công. Bộ phận nhân sự được phân quyền có thể xem ảnh khi cần để xác minh lượt chấm công, hỗ trợ phát hiện giả mạo hoặc chấm công hộ theo quy định của tổ chức.</p>
+            <p>Thời hạn lưu ảnh do doanh nghiệp cấu hình. Hãy liên hệ bộ phận nhân sự hoặc quản trị viên để biết thời hạn lưu và quyền truy cập. Xem <a href="#account-deletion">mục quản lý tài khoản và yêu cầu liên quan đến dữ liệu</a> để biết cách liên hệ về quyền riêng tư.</p>
+          </div>
+          <div lang="en">
+            <h3>4. Attendance Photo, Location &amp; Privacy</h3>
+            <p>Certain HighHRM features, such as mobile attendance, profile photo updates, and QR scanning, require access to the camera, location while using the app, or the photo library. Collection and processing of this data follow the <strong>HighHRM Privacy Policy</strong> and your organization’s workplace policies.</p>
+            <p>Attendance photos are sent to your organization's HRM system to record attendance. Authorized HR staff may review them when needed to verify attendance and help detect impersonation or check-ins on another person's behalf, in accordance with your organization's policies.</p>
+            <p>Your organization configures the photo retention period. Contact its HR team or administrator for the retention period and access permissions. See <a href="#account-deletion">Account Management and Personal Data Requests</a> for privacy contact details.</p>
+          </div>
+        </div>
+        <div class="clause">
+          <div lang="vi">
+            <h3>5. Quyền kiểm soát dữ liệu và trách nhiệm của tổ chức</h3>
+            <ul>
+              <li>Toàn bộ hồ sơ nhân sự, bảng công, phiếu lương, đơn từ và dữ liệu chấm công thuộc quyền kiểm soát của tổ chức bạn. Highnote không tự ý chỉnh sửa nội dung nghiệp vụ nhân sự hoặc chịu trách nhiệm về quyết định phê duyệt, tính lương, kỷ luật hay chính sách nội bộ của doanh nghiệp.</li>
+              <li>Mọi khiếu nại liên quan đến ngày công, phép năm, tăng ca, tiền lương hoặc phân quyền tài khoản cần được giải quyết trực tiếp với Bộ phận Nhân sự hoặc Quản trị viên của tổ chức bạn.</li>
+              <li>Việc dùng ứng dụng để gửi biểu mẫu, hồ sơ hoặc ảnh không chuyển quyền sở hữu các nội dung đó sang Highnote. Khi cần hỗ trợ kỹ thuật có liên quan đến hồ sơ do tổ chức quản lý, Highnote phối hợp với tổ chức trong phạm vi hỗ trợ được phép theo hợp đồng, chính sách quyền riêng tư và pháp luật áp dụng.</li>
+            </ul>
+          </div>
+          <div lang="en">
+            <h3>5. Data Control and Your Organization’s Responsibilities</h3>
+            <ul>
+              <li>Your organization controls all personnel records, timesheets, payslips, HR requests, and attendance records. Highnote does not make unauthorized changes to HR records and is not responsible for your organization’s approval decisions, payroll calculations, disciplinary decisions, or internal policies.</li>
+              <li>Direct any disputes about attendance, annual leave, overtime, pay, or account permissions to your organization’s HR team or administrator.</li>
+              <li>Submitting forms, records, or photos through the app does not transfer ownership of that content to Highnote. If technical support involves records managed by your organization, Highnote works with the organization within the support scope permitted by the service agreement, the Privacy Policy, and applicable law.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="clause">
+          <div lang="vi">
+            <h3>6. Quyền sở hữu trí tuệ</h3>
+            <p>Toàn bộ mã nguồn, giao diện, biểu trưng, nhãn hiệu <strong>HighHRM</strong>, <strong>Highnote</strong> và tài liệu đi kèm thuộc quyền sở hữu trí tuệ của Công ty Cổ phần Công nghệ Highnote hoặc các bên cấp phép hợp pháp. Bạn không được sao chép, phân phối lại hoặc sử dụng nhãn hiệu cho mục đích thương mại khi chưa có văn bản chấp thuận.</p>
+          </div>
+          <div lang="en">
+            <h3>6. Intellectual Property</h3>
+            <p>The source code, user interface, logos, trademarks (<strong>HighHRM</strong>, <strong>Highnote</strong>), and accompanying documentation are the intellectual property of Highnote Technology Joint Stock Company or its lawful licensors. Written consent is required to copy or redistribute these materials or use the trademarks for commercial purposes.</p>
+          </div>
+        </div>
+        <div class="clause">
+          <div lang="vi">
+            <h3>7. Tạm ngưng và chấm dứt quyền truy cập</h3>
+            <ul>
+              <li>Tổ chức của bạn có toàn quyền khóa, thu hồi quyền truy cập hoặc chấm dứt tài khoản HighHRM khi bạn nghỉ việc, thay đổi vị trí hoặc vi phạm nội quy doanh nghiệp.</li>
+              <li>Highnote có quyền tạm ngưng dịch vụ nếu phát hiện hành vi gian lận, tấn công hệ thống hoặc khi hợp đồng dịch vụ với tổ chức của bạn hết hiệu lực.</li>
+              <li>Để đề nghị ngừng quyền truy cập, hãy liên hệ bộ phận nhân sự hoặc quản trị viên của tổ chức. Việc thu hồi quyền truy cập không xóa hồ sơ lưu trên máy chủ. Xem <a href="#account-deletion">mục quản lý tài khoản và yêu cầu liên quan đến dữ liệu</a> trong Chính sách Quyền riêng tư.</li>
+            </ul>
+          </div>
+          <div lang="en">
+            <h3>7. Suspension and Termination of Access</h3>
+            <ul>
+              <li>Your organization may lock your HighHRM account, revoke access, or terminate the account when you leave the organization, change roles, or violate its policies.</li>
+              <li>Highnote may suspend the service if it detects fraud or a system attack, or if the service agreement with your organization ends.</li>
+              <li>To request that access be ended, contact your organization’s HR team or administrator. Revoking access does not delete records stored on the server. See <a href="#account-deletion">Account Management and Personal Data Requests</a> in the Privacy Policy.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="clause">
+          <div lang="vi">
+            <h3>8. Tính sẵn sàng của dịch vụ và giới hạn trách nhiệm</h3>
+            <p>Highnote nỗ lực duy trì ứng dụng vận hành ổn định, an toàn nhưng không cam kết ứng dụng hoàn toàn không có gián đoạn do bảo trì định kỳ, sự cố đường truyền mạng, sự cố từ máy chủ riêng của tổ chức hoặc yếu tố bất khả kháng. Trong phạm vi tối đa pháp luật cho phép, Highnote không chịu trách nhiệm đối với các thiệt hại gián tiếp phát sinh từ việc thiết bị của bạn mất kết nối, sai lệch tín hiệu GPS của nhà sản xuất thiết bị hoặc việc bạn làm lộ thông tin đăng nhập.</p>
+            <p>Nếu một sự cố khiến bạn không thể chấm công hoặc gửi đơn, hãy liên hệ tổ chức để biết cách ghi nhận hoặc bổ sung theo quy trình nội bộ. Bạn có thể báo lỗi ứng dụng cho Highnote qua <a href="mailto:support@highhrm.vn">support@highhrm.vn</a>. Các giới hạn tại mục này chỉ áp dụng trong phạm vi pháp luật cho phép và không làm giảm các quyền mà pháp luật bảo đảm.</p>
+          </div>
+          <div lang="en">
+            <h3>8. Service Availability &amp; Limitation of Liability</h3>
+            <p>Highnote works to keep the app stable and secure. Scheduled maintenance, network outages, problems with your organization’s own HRM server, or force majeure may interrupt service. To the maximum extent permitted by law, Highnote is not liable for indirect damages arising from your device losing its connection, inaccuracies in your device’s GPS signal, or your disclosure of sign-in details.</p>
+            <p>If an issue prevents you from recording attendance or submitting a request, contact your organization for its procedure for recording or submitting it later. You can report app issues to Highnote at <a href="mailto:support@highhrm.vn">support@highhrm.vn</a>. These limits apply only as permitted by law and do not reduce rights guaranteed by law.</p>
+          </div>
+        </div>
+        <div class="clause">
+          <div lang="vi">
+            <h3>9. Điều khoản bổ sung dành cho người dùng iOS (Apple App Store)</h3>
+            <div class="callout">
+              <p>Điều khoản này chỉ được giao kết giữa bạn và Công ty Cổ phần Công nghệ Highnote. Highnote chịu toàn bộ trách nhiệm đối với ứng dụng HighHRM và nội dung của ứng dụng. Quyền sử dụng ứng dụng trên thiết bị mang thương hiệu Apple bị giới hạn theo Quy tắc Sử dụng trong Điều khoản và Điều kiện của Apple Media Services. Apple Inc. không có nghĩa vụ bảo trì hoặc hỗ trợ ứng dụng. Apple và các công ty con của Apple là bên thụ hưởng thứ ba của Điều khoản này và có quyền thực thi Điều khoản này đối với bạn.</p>
+              <p>Giấy phép sử dụng bản tải từ App Store tuân theo <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">thỏa thuận cấp phép người dùng cuối tiêu chuẩn của Apple</a>, trừ khi App Store áp dụng thỏa thuận cấp phép riêng của Highnote tại quốc gia hoặc khu vực của bạn.</p>
+            </div>
+          </div>
+          <div lang="en">
+            <h3>9. Additional Terms for iOS Users (Apple App Store)</h3>
+            <div class="callout">
+              <p>These Terms are concluded solely between you and Highnote Technology Joint Stock Company. Highnote is solely responsible for HighHRM and its content. Your license to use HighHRM on Apple-branded devices is limited by the Usage Rules in the Apple Media Services Terms and Conditions. Apple Inc. has no obligation to maintain or support the app. Apple and its subsidiaries are third-party beneficiaries of these Terms and may enforce them against you.</p>
+              <p>Your license for the App Store download is governed by <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple’s standard end-user license agreement</a> unless the App Store applies a custom Highnote license agreement in your country or region.</p>
+            </div>
+          </div>
+        </div>
+        <div class="clause">
+          <div lang="vi">
+            <h3>10. Luật điều chỉnh, sửa đổi và liên hệ</h3>
+            <p>Điều khoản sử dụng này được điều chỉnh và giải thích theo pháp luật nước Cộng hòa Xã hội Chủ nghĩa Việt Nam. Chúng tôi có thể cập nhật Điều khoản khi cần thiết và thông báo bằng cách cập nhật ngày hiệu lực tại trang này. Việc bạn tiếp tục sử dụng ứng dụng sau khi Điều khoản được cập nhật đồng nghĩa với việc bạn chấp nhận các thay đổi đó.</p>
+            <ul>
+              <li><strong>Đơn vị cung cấp:</strong> Công ty Cổ phần Công nghệ Highnote</li>
+              <li><strong>Email hỗ trợ:</strong> <a href="mailto:support@highhrm.vn">support@highhrm.vn</a></li>
+              <li><strong>Website:</strong> <a href="https://highnote.vn">https://highnote.vn</a></li>
+            </ul>
+          </div>
+          <div lang="en">
+            <h3>10. Governing Law, Changes &amp; Contact</h3>
+            <p>These Terms are governed by and interpreted under the laws of the Socialist Republic of Vietnam. We may revise these Terms as needed and notify you by updating the effective date on this page. Continuing to use the app after an update constitutes acceptance of the changes.</p>
+            <ul>
+              <li><strong>Provider:</strong> Highnote Technology Joint Stock Company</li>
+              <li><strong>Support Email:</strong> <a href="mailto:support@highhrm.vn">support@highhrm.vn</a></li>
+              <li><strong>Website:</strong> <a href="https://highnote.vn">https://highnote.vn</a></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </main>
+    <footer class="footer">
+      <a class="back-to-top" href="#top"><span lang="vi">Về đầu trang</span><span lang="en">Back to top</span></a>
+      <p><span lang="vi">&copy; 2026 Công ty Cổ phần Công nghệ Highnote. Bảo lưu mọi quyền.</span><span lang="en">&copy; 2026 Highnote Technology Joint Stock Company (Highnote JSC). All rights reserved.</span></p>
+    </footer>
+  </div>
+</body>
+</html>
