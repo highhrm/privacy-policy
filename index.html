@@ -4,6 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HighHRM | Chính sách Quyền riêng tư và Điều khoản sử dụng / Privacy Policy and Terms of Service</title>
+  <script>
+    (() => {
+      const language = new URLSearchParams(location.search).get("lang");
+      if (language) {
+        const code = language.toLowerCase().split(/[-_]/)[0] === "vi" ? "vi" : "en";
+        document.documentElement.lang = code;
+        document.documentElement.dataset.language = code;
+      }
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll(".language-picker a").forEach((link) => {
+          link.addEventListener("click", (event) => {
+            event.preventDefault();
+            const target = new URL(location.href);
+            target.searchParams.set("lang", link.lang);
+            location.assign(target.href);
+          });
+        });
+      });
+    })();
+  </script>
   <style>
     :root {
       color-scheme: light dark;
@@ -52,26 +72,43 @@
     p { margin: 0 0 12px; }
     ul, ol { margin: 8px 0 12px; padding-inline-start: 1.5em; }
     li + li { margin-top: 8px; }
-    main, .footer {
+    main {
       width: min(100%, 68rem);
       margin-inline: auto;
       padding-inline: var(--gutter);
+      padding-top: clamp(12px, 3vw, 32px);
+      position: relative;
+      display: grid;
+      grid-template:
+        "actions"
+        "privacy"
+        "terms"
+        "footer" / minmax(0, 1fr);
     }
-    main { padding-top: clamp(12px, 3vw, 32px); }
-    .visually-hidden, .language-option {
+    .visually-hidden {
       position: absolute;
       inline-size: 1px;
       block-size: 1px;
       margin: 0;
       clip-path: inset(50%);
     }
-    .language-option { inset: 0 auto auto 0; }
     .page-actions {
+      grid-area: actions;
       display: flex;
       justify-content: flex-end;
       margin-bottom: 12px;
     }
-    #privacy-policy { scroll-margin-top: 76px; }
+    #privacy-policy { grid-area: privacy; }
+    #terms-of-service { grid-area: terms; }
+    #privacy-policy, #privacy-policy-en { scroll-margin-top: 76px; }
+    .language-target {
+      position: absolute;
+      inset: 0 auto auto 0;
+      inline-size: 1px;
+      block-size: 1px;
+    }
+    #privacy-policy-en { grid-area: privacy; }
+    #terms-of-service-en { grid-area: terms; }
     .language-picker {
       display: flex;
       padding: 3px;
@@ -80,7 +117,7 @@
       border-radius: var(--radius-md);
       background: var(--surface-muted);
     }
-    .language-picker label {
+    .language-picker a {
       display: grid;
       place-items: center;
       min-height: 48px;
@@ -91,22 +128,43 @@
       color: var(--muted);
       font-size: 0.875rem;
       font-weight: 600;
-      cursor: pointer;
+      text-decoration: none;
     }
-    .language-picker label:hover { color: var(--accent); }
-    #language-vi:checked ~ .site label[for="language-vi"],
-    #language-en:checked ~ .site label[for="language-en"] {
+    .language-picker a:hover { color: var(--accent); }
+    .language-picker a[lang="vi"],
+    html[data-language="en"] .language-picker a[lang="en"],
+    html:not([data-language]) .language-target:target ~ .page-actions a[lang="en"] {
       color: var(--accent);
       border-color: var(--accent);
       background: var(--accent-soft);
     }
-    #language-vi:focus-visible ~ .site label[for="language-vi"],
-    #language-en:focus-visible ~ .site label[for="language-en"] {
-      outline: 2px solid var(--focus);
-      outline-offset: 2px;
+    html[data-language="en"] .language-picker a[lang="vi"],
+    html:not([data-language]) .language-target:target ~ .page-actions a[lang="vi"] {
+      color: var(--muted);
+      border-color: transparent;
+      background: transparent;
     }
-    #language-vi:checked ~ .site [lang="en"]:not(label),
-    #language-en:checked ~ .site [lang="vi"]:not(label) { display: none; }
+    main :is(h1, article, footer) [lang="en"] { display: none; }
+    html[data-language="en"] main :is(h1, article, footer) [lang="en"],
+    html:not([data-language]) .language-target:target ~ :is(h1, article, footer) [lang="en"] {
+      display: var(--localized-display, revert);
+    }
+    html[data-language="en"] main :is(h1, article, footer) [lang="vi"],
+    html:not([data-language]) .language-target:target ~ :is(h1, article, footer) [lang="vi"] { display: none; }
+    html:not([data-language]) main:has(#account-deletion-en:target) :is(h1, article, footer) [lang="en"] {
+      display: var(--localized-display, revert);
+    }
+    html:not([data-language]) main:has(#account-deletion-en:target) :is(h1, article, footer) [lang="vi"] { display: none; }
+    html:not([data-language]) main:has(#account-deletion-en:target) .language-picker a[lang="en"] {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    html:not([data-language]) main:has(#account-deletion-en:target) .language-picker a[lang="vi"] {
+      color: var(--muted);
+      border-color: transparent;
+      background: transparent;
+    }
     .document {
       border: 1px solid var(--line);
       background: var(--surface);
@@ -119,7 +177,15 @@
     .clause { margin-top: 24px; }
     .clause + .clause { border-top: 1px solid var(--line); padding-top: 24px; }
     .clause [lang] > :last-child, .callout > :last-child { margin-bottom: 0; }
-    #account-deletion:target h3 { color: var(--accent); }
+    #account-deletion { position: relative; }
+    #account-deletion-en {
+      position: absolute;
+      inset: 0 auto auto 0;
+      inline-size: 1px;
+      block-size: 1px;
+    }
+    #account-deletion:target h3,
+    #account-deletion-en:target ~ div h3 { color: var(--accent); }
     .callout {
       padding: 12px 16px;
       margin: 16px 0;
@@ -131,61 +197,40 @@
       margin: 12px 0;
       border: 1px solid var(--line);
       border-radius: var(--radius-sm);
-      overflow: hidden;
+      overflow-x: auto;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    table { width: 100%; min-width: 42rem; border-collapse: collapse; font-size: 0.875rem; }
     th, td { padding: 12px; text-align: start; vertical-align: top; }
     thead th { background: var(--accent-soft); color: var(--accent); }
     thead th:first-child { width: 18%; }
     tbody th, td { border-top: 1px solid var(--line); }
     tbody tr:nth-child(even) { background: var(--surface-muted); }
-    .cell-label { display: none; }
     @media screen and (max-width: 52rem) {
-      :root { --gutter: 12px; }
-      .document { padding-inline: 12px; }
-      .table-wrap { border: 0; overflow: visible; }
-      table, tbody, tr, th, td { display: block; }
-      thead {
-        position: absolute;
-        inline-size: 1px;
-        block-size: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-      }
-      tbody tr {
-        border: 1px solid var(--line);
-        border-radius: var(--radius-md);
-        overflow: hidden;
-      }
-      tbody tr + tr { margin-top: 12px; }
-      tbody th { border-top: 0; background: var(--accent-soft); }
-      .cell-label {
-        display: block;
-        margin-bottom: 4px;
-        color: var(--muted);
-        font-weight: 650;
-      }
+      :root { --gutter: 16px; }
+      .document { padding-inline: 16px; }
     }
     code { font-size: 0.9em; }
-    .footer { padding-block: 24px 32px; color: var(--muted); font-size: 0.875rem; }
+    .footer { grid-area: footer; padding-block: 24px 32px; color: var(--muted); font-size: 0.875rem; }
     .footer p { margin: 0; }
-    .back-to-top { display: inline-flex; align-items: center; min-height: 48px; }
+    .back-to-top { --localized-display: inline-flex; display: inline-flex; align-items: center; min-height: 48px; }
     @media print {
-      .page-actions, .back-to-top { display: none; }
+      .page-actions { display: none; }
+      .footer .back-to-top { --localized-display: none; display: none; }
+      .table-wrap { overflow: visible; }
+      table { min-width: 0; }
     }
   </style>
 </head>
 <body>
-  <input class="language-option" type="radio" name="language" id="language-vi" checked>
-  <input class="language-option" type="radio" name="language" id="language-en">
-  <div class="site">
     <main id="top">
+      <span class="language-target" id="privacy-policy-en" aria-hidden="true"></span>
+      <span class="language-target" id="terms-of-service-en" aria-hidden="true"></span>
       <h1 class="visually-hidden"><span lang="vi">Điều khoản và quyền riêng tư HighHRM</span><span lang="en">HighHRM Terms and Privacy</span></h1>
       <div class="page-actions">
-        <div class="language-picker">
-          <label for="language-vi" lang="vi">Tiếng Việt</label>
-          <label for="language-en" lang="en">English</label>
-        </div>
+        <nav class="language-picker" aria-label="Ngôn ngữ / Language">
+          <a href="?lang=vi#privacy-policy" lang="vi">Tiếng Việt</a>
+          <a href="?lang=en#privacy-policy-en" lang="en">English</a>
+        </nav>
       </div>
       <article class="document" id="privacy-policy" aria-labelledby="privacy-policy-title">
         <header class="document-header">
@@ -245,7 +290,7 @@
             <h3 id="privacy-policy-data-vi">2. Dữ liệu chúng tôi thu thập và mục đích sử dụng</h3>
             <p>Hồ sơ, lịch làm việc và phiếu lương được cung cấp từ hệ thống HRM của tổ chức bạn. Bạn cung cấp thông tin khi đăng nhập, gửi đơn, cập nhật ảnh đại diện hoặc xác nhận chấm công. Ứng dụng và thiết bị tạo một số dữ liệu kỹ thuật, như mã thiết bị và báo cáo lỗi, để duy trì phiên, gửi thông báo và xử lý sự cố.</p>
             <p>Khi bạn xác nhận chấm công, ảnh được tải lên kho lưu trữ do hệ thống HRM chỉ định. Tọa độ, độ chính xác vị trí và đường dẫn ảnh được gửi cùng lượt chấm công đến máy chủ của tổ chức. Ảnh chấm công và dữ liệu vị trí được xử lý riêng với Face ID hoặc vân tay dùng để đăng nhập.</p>
-            <div class="table-wrap">
+            <div class="table-wrap" tabindex="0" role="region" aria-labelledby="privacy-policy-data-vi">
               <table role="table" aria-labelledby="privacy-policy-data-vi">
                 <thead role="rowgroup">
                   <tr role="row">
@@ -258,45 +303,45 @@
                 <tbody role="rowgroup">
                   <tr role="row">
                     <th scope="row" role="rowheader">Tài khoản &amp; xác thực</th>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Chi tiết dữ liệu xử lý</span>Mã công ty, tên đăng nhập, mật khẩu (chỉ gửi để xác thực, không lưu bản rõ), mã phiên (access/refresh token), lịch sử đăng nhập.</td>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Mục đích sử dụng</span>Kết nối đúng máy chủ HRM của doanh nghiệp, xác thực đăng nhập, duy trì và bảo vệ phiên sử dụng.</td>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Bên nhận dữ liệu</span>Dịch vụ tra cứu của Highnote nhận mã công ty để tìm máy chủ. Thông tin xác thực được gửi tới máy chủ HRM của tổ chức.</td>
+                    <td role="cell">Mã công ty, tên đăng nhập, mật khẩu (chỉ gửi để xác thực, không lưu bản rõ), mã phiên (access/refresh token), lịch sử đăng nhập.</td>
+                    <td role="cell">Kết nối đúng máy chủ HRM của doanh nghiệp, xác thực đăng nhập, duy trì và bảo vệ phiên sử dụng.</td>
+                    <td role="cell">Dịch vụ tra cứu của Highnote nhận mã công ty để tìm máy chủ. Thông tin xác thực được gửi tới máy chủ HRM của tổ chức.</td>
                   </tr>
                   <tr role="row">
                     <th scope="row" role="rowheader">Hồ sơ nhân sự &amp; công việc</th>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Chi tiết dữ liệu xử lý</span>Thông tin cá nhân, liên hệ, ngày sinh, phòng ban, chức danh, hợp đồng lao động, bảo hiểm, quyết định nhân sự, lịch làm việc, bảng công, phiếu lương, đơn nghỉ phép, tăng ca, công tác, cơm ca và thông báo nội bộ.</td>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Mục đích sử dụng</span>Cung cấp đầy đủ nghiệp vụ nhân sự theo phân quyền của doanh nghiệp. Một số thông tin (như sinh nhật) có thể hiển thị nội bộ theo cấu hình doanh nghiệp.</td>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Bên nhận dữ liệu</span>Chỉ trong hệ thống HRM của doanh nghiệp bạn và người có thẩm quyền (HR, quản lý, quản trị viên).</td>
+                    <td role="cell">Thông tin cá nhân, liên hệ, ngày sinh, phòng ban, chức danh, hợp đồng lao động, bảo hiểm, quyết định nhân sự, lịch làm việc, bảng công, phiếu lương, đơn nghỉ phép, tăng ca, công tác, cơm ca và thông báo nội bộ.</td>
+                    <td role="cell">Cung cấp đầy đủ nghiệp vụ nhân sự theo phân quyền của doanh nghiệp. Một số thông tin (như sinh nhật) có thể hiển thị nội bộ theo cấu hình doanh nghiệp.</td>
+                    <td role="cell">Chỉ trong hệ thống HRM của doanh nghiệp bạn và người có thẩm quyền (HR, quản lý, quản trị viên).</td>
                   </tr>
                   <tr role="row">
                     <th scope="row" role="rowheader">Ảnh chấm công (Camera)</th>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Chi tiết dữ liệu xử lý</span>Ảnh chụp từ camera khi bạn chủ động thực hiện chấm công vào/ra.</td>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Mục đích sử dụng</span>Ghi nhận lượt chấm công; bộ phận nhân sự được phân quyền có thể xem ảnh khi cần để xác minh lượt chấm công, hỗ trợ phát hiện giả mạo hoặc chấm công hộ theo quy định của doanh nghiệp.</td>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Bên nhận dữ liệu</span>Ảnh được tải qua HTTPS lên kho lưu trữ do hệ thống HRM của doanh nghiệp chỉ định. Nhân sự, quản lý hoặc quản trị viên chỉ có thể xem ảnh theo quyền do doanh nghiệp cấp; nhà cung cấp hạ tầng lưu trữ xử lý dữ liệu để cung cấp dịch vụ theo thỏa thuận với bên quản lý hệ thống.</td>
+                    <td role="cell">Ảnh chụp từ camera khi bạn chủ động thực hiện chấm công vào/ra.</td>
+                    <td role="cell">Ghi nhận lượt chấm công; bộ phận nhân sự được phân quyền có thể xem ảnh khi cần để xác minh lượt chấm công, hỗ trợ phát hiện giả mạo hoặc chấm công hộ theo quy định của doanh nghiệp.</td>
+                    <td role="cell">Ảnh được tải qua HTTPS lên kho lưu trữ do hệ thống HRM của doanh nghiệp chỉ định. Nhân sự, quản lý hoặc quản trị viên chỉ có thể xem ảnh theo quyền do doanh nghiệp cấp; nhà cung cấp hạ tầng lưu trữ xử lý dữ liệu để cung cấp dịch vụ theo thỏa thuận với bên quản lý hệ thống.</td>
                   </tr>
                   <tr role="row">
                     <th scope="row" role="rowheader">Vị trí chấm công (GPS)</th>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Chi tiết dữ liệu xử lý</span>Tọa độ địa lý (kinh độ, vĩ độ) và độ chính xác vị trí khi ứng dụng đang mở trong luồng chấm công (foreground).</td>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Mục đích sử dụng</span>Xác nhận địa điểm chấm công hợp lệ và hiển thị bản đồ địa điểm làm việc khi bạn yêu cầu.</td>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Bên nhận dữ liệu</span>Gửi về máy chủ HRM của doanh nghiệp; Google Maps xử lý dữ liệu bản đồ khi bạn mở màn hình bản đồ.</td>
+                    <td role="cell">Tọa độ địa lý (kinh độ, vĩ độ) và độ chính xác vị trí khi ứng dụng đang mở trong luồng chấm công (foreground).</td>
+                    <td role="cell">Xác nhận địa điểm chấm công hợp lệ và hiển thị bản đồ địa điểm làm việc khi bạn yêu cầu.</td>
+                    <td role="cell">Gửi về máy chủ HRM của doanh nghiệp; Google Maps xử lý dữ liệu bản đồ khi bạn mở màn hình bản đồ.</td>
                   </tr>
                   <tr role="row">
                     <th scope="row" role="rowheader">Ảnh đại diện &amp; quét mã QR</th>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Chi tiết dữ liệu xử lý</span>Ảnh đại diện bạn chủ động chọn qua trình chọn ảnh hệ thống hoặc chụp bằng camera; nội dung mã QR khi bạn quét mã kết nối công ty hoặc xác nhận cơm ca.</td>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Mục đích sử dụng</span>Cập nhật ảnh hồ sơ cá nhân, kết nối nhanh máy chủ công ty hoặc xác nhận nhận suất ăn ca.</td>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Bên nhận dữ liệu</span>Hệ thống HRM của doanh nghiệp (ảnh đại diện, QR cơm ca) hoặc dịch vụ tra cứu công ty (QR kết nối).</td>
+                    <td role="cell">Ảnh đại diện bạn chủ động chọn qua trình chọn ảnh hệ thống hoặc chụp bằng camera; nội dung mã QR khi bạn quét mã kết nối công ty hoặc xác nhận cơm ca.</td>
+                    <td role="cell">Cập nhật ảnh hồ sơ cá nhân, kết nối nhanh máy chủ công ty hoặc xác nhận nhận suất ăn ca.</td>
+                    <td role="cell">Hệ thống HRM của doanh nghiệp (ảnh đại diện, QR cơm ca) hoặc dịch vụ tra cứu công ty (QR kết nối).</td>
                   </tr>
                   <tr role="row">
                     <th scope="row" role="rowheader">Sinh trắc học trên thiết bị</th>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Chi tiết dữ liệu xử lý</span>Chỉ nhận kết quả xác thực thành công/thất bại từ hệ điều hành (Face ID / Touch ID / Vân tay).</td>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Mục đích sử dụng</span>Sau khi hệ điều hành xác thực thành công, ứng dụng có thể dùng mã làm mới phiên đã lưu để đăng nhập lại với máy chủ HRM.</td>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Bên nhận dữ liệu</span>Không thu thập, không lưu trữ và không truyền mẫu sinh trắc học ra khỏi thiết bị.</td>
+                    <td role="cell">Chỉ nhận kết quả xác thực thành công/thất bại từ hệ điều hành (Face ID / Touch ID / Vân tay).</td>
+                    <td role="cell">Sau khi hệ điều hành xác thực thành công, ứng dụng có thể dùng mã làm mới phiên đã lưu để đăng nhập lại với máy chủ HRM.</td>
+                    <td role="cell">Không thu thập, không lưu trữ và không truyền mẫu sinh trắc học ra khỏi thiết bị.</td>
                   </tr>
                   <tr role="row">
                     <th scope="row" role="rowheader">Thông tin thiết bị &amp; chẩn đoán lỗi</th>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Chi tiết dữ liệu xử lý</span>Mã thiết bị do ứng dụng tạo, hãng/mẫu thiết bị, phiên bản hệ điều hành và mã nhận thông báo đẩy (FCM/APNs). Nếu bạn bật gửi báo cáo lỗi, báo cáo gồm loại lỗi Dart/Flutter, vị trí lỗi trong mã và thông tin phiên bản ứng dụng.</td>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Mục đích sử dụng</span>Gửi thông báo nghiệp vụ, quản lý thiết bị đăng nhập và chẩn đoán lỗi khi bạn chọn gửi báo cáo.</td>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Bên nhận dữ liệu</span>Máy chủ HRM của tổ chức quản lý thiết bị đăng nhập, Firebase Cloud Messaging chuyển thông báo đẩy và Sentry nhận báo cáo lỗi khi bạn đồng ý.</td>
+                    <td role="cell">Mã thiết bị do ứng dụng tạo, hãng/mẫu thiết bị, phiên bản hệ điều hành và mã nhận thông báo đẩy (FCM/APNs). Nếu bạn bật gửi báo cáo lỗi, báo cáo gồm loại lỗi Dart/Flutter, vị trí lỗi trong mã và thông tin phiên bản ứng dụng.</td>
+                    <td role="cell">Gửi thông báo nghiệp vụ, quản lý thiết bị đăng nhập và chẩn đoán lỗi khi bạn chọn gửi báo cáo.</td>
+                    <td role="cell">Máy chủ HRM của tổ chức quản lý thiết bị đăng nhập, Firebase Cloud Messaging chuyển thông báo đẩy và Sentry nhận báo cáo lỗi khi bạn đồng ý.</td>
                   </tr>
                 </tbody>
               </table>
@@ -306,7 +351,7 @@
             <h3 id="privacy-policy-data-en">2. Data We Collect and How We Use It</h3>
             <p>Your organization’s HRM system supplies personnel records, work schedules, and payslips. You provide information when you sign in, submit an HR request, update your profile photo, or confirm an attendance record. The app and device generate certain technical data, such as a device identifier and crash reports, to maintain sessions, deliver notifications, and diagnose errors.</p>
             <p>When you confirm an attendance record, the photo is uploaded to storage designated by the HRM system. The photo link, coordinates, and location accuracy are submitted with the attendance record to your organization’s server. Attendance photos and location data are processed separately from Face ID or fingerprint sign-in.</p>
-            <div class="table-wrap">
+            <div class="table-wrap" tabindex="0" role="region" aria-labelledby="privacy-policy-data-en">
               <table role="table" aria-labelledby="privacy-policy-data-en">
                 <thead role="rowgroup">
                   <tr role="row">
@@ -319,45 +364,45 @@
                 <tbody role="rowgroup">
                   <tr role="row">
                     <th scope="row" role="rowheader">Account &amp; Authentication</th>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Specific Data Processed</span>Company code, username, password (sent only for authentication and not stored in plaintext), access and refresh tokens, and sign-in history.</td>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Purpose</span>Locate your organization’s HRM server, authenticate sign-in, maintain and protect active sessions.</td>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Data Recipients</span>Highnote’s lookup service receives the company code to find the server. Sign-in credentials go to your organization’s HRM server.</td>
+                    <td role="cell">Company code, username, password (sent only for authentication and not stored in plaintext), access and refresh tokens, and sign-in history.</td>
+                    <td role="cell">Locate your organization’s HRM server, authenticate sign-in, maintain and protect active sessions.</td>
+                    <td role="cell">Highnote’s lookup service receives the company code to find the server. Sign-in credentials go to your organization’s HRM server.</td>
                   </tr>
                   <tr role="row">
                     <th scope="row" role="rowheader">Personnel &amp; Work Records</th>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Specific Data Processed</span>Personal and contact details, date of birth, department, job title, employment contracts, insurance records, personnel decisions, work schedules, timesheets, payslips, leave, overtime, business trip and shift meal requests, and internal notifications.</td>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Purpose</span>Provide HR features according to your organization’s access permissions. Certain details, such as birthdays, may be visible internally depending on your organization’s settings.</td>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Data Recipients</span>Your organization’s HRM system and authorized personnel (HR, managers, administrators).</td>
+                    <td role="cell">Personal and contact details, date of birth, department, job title, employment contracts, insurance records, personnel decisions, work schedules, timesheets, payslips, leave, overtime, business trip and shift meal requests, and internal notifications.</td>
+                    <td role="cell">Provide HR features according to your organization’s access permissions. Certain details, such as birthdays, may be visible internally depending on your organization’s settings.</td>
+                    <td role="cell">Your organization’s HRM system and authorized personnel (HR, managers, administrators).</td>
                   </tr>
                   <tr role="row">
                     <th scope="row" role="rowheader">Attendance Photos (Camera)</th>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Specific Data Processed</span>Photo captured by the camera when you explicitly initiate an attendance check-in/check-out.</td>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Purpose</span>Record attendance; authorized HR staff may review the photo when needed to verify an attendance record and help detect impersonation or check-ins on another person's behalf, in accordance with your employer’s attendance policy.</td>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Data Recipients</span>Uploaded over HTTPS to storage designated by your organization's HRM system. HR staff, managers, or administrators can view photos only according to permissions granted by your organization; the storage infrastructure provider processes the data to provide its service under its agreement with the system operator.</td>
+                    <td role="cell">Photo captured by the camera when you explicitly initiate an attendance check-in/check-out.</td>
+                    <td role="cell">Record attendance; authorized HR staff may review the photo when needed to verify an attendance record and help detect impersonation or check-ins on another person's behalf, in accordance with your employer’s attendance policy.</td>
+                    <td role="cell">Uploaded over HTTPS to storage designated by your organization's HRM system. HR staff, managers, or administrators can view photos only according to permissions granted by your organization; the storage infrastructure provider processes the data to provide its service under its agreement with the system operator.</td>
                   </tr>
                   <tr role="row">
                     <th scope="row" role="rowheader">Attendance Location (GPS)</th>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Specific Data Processed</span>Geographic coordinates (latitude, longitude) and accuracy reading while the app is open on the attendance screen.</td>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Purpose</span>Verify that the check-in location is valid and display the workplace map on request.</td>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Data Recipients</span>Your organization’s HRM server; Google Maps processes map tile requests when you open the map view.</td>
+                    <td role="cell">Geographic coordinates (latitude, longitude) and accuracy reading while the app is open on the attendance screen.</td>
+                    <td role="cell">Verify that the check-in location is valid and display the workplace map on request.</td>
+                    <td role="cell">Your organization’s HRM server; Google Maps processes map tile requests when you open the map view.</td>
                   </tr>
                   <tr role="row">
                     <th scope="row" role="rowheader">Profile Photos &amp; QR Codes</th>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Specific Data Processed</span>Profile picture you select via the system photo picker or capture with the camera; QR code content scanned to connect your company or verify a shift meal.</td>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Purpose</span>Update your employee avatar, connect to your company’s HRM server, or confirm shift meal pickup.</td>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Data Recipients</span>Your organization’s HRM server (avatar, meal QR) or Highnote activation service (company QR).</td>
+                    <td role="cell">Profile picture you select via the system photo picker or capture with the camera; QR code content scanned to connect your company or verify a shift meal.</td>
+                    <td role="cell">Update your employee avatar, connect to your company’s HRM server, or confirm shift meal pickup.</td>
+                    <td role="cell">Your organization’s HRM server (avatar, meal QR) or Highnote activation service (company QR).</td>
                   </tr>
                   <tr role="row">
                     <th scope="row" role="rowheader">Device Biometrics</th>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Specific Data Processed</span>Boolean pass/fail authentication result returned by the OS (Face ID / Touch ID / Android Biometrics).</td>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Purpose</span>After successful device authentication, the app can use the stored refresh token to sign back in to the HRM server.</td>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Data Recipients</span>Biometric templates stay strictly inside the device OS enclave and are never shared or transmitted.</td>
+                    <td role="cell">Boolean pass/fail authentication result returned by the OS (Face ID / Touch ID / Android Biometrics).</td>
+                    <td role="cell">After successful device authentication, the app can use the stored refresh token to sign back in to the HRM server.</td>
+                    <td role="cell">Biometric templates stay strictly inside the device OS enclave and are never shared or transmitted.</td>
                   </tr>
                   <tr role="row">
                     <th scope="row" role="rowheader">Device &amp; Diagnostics</th>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Specific Data Processed</span>App-generated device identifier, device make/model, OS version, and push notification token (FCM/APNs). If you turn on error reporting, reports include the type of Dart/Flutter error, its location in the code, and app version information.</td>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Purpose</span>Deliver HR notifications, manage devices used to sign in, and diagnose errors when you choose to send reports.</td>
-                    <td role="cell"><span class="cell-label" aria-hidden="true">Data Recipients</span>Your organization’s HRM server manages sign-in devices, Firebase Cloud Messaging delivers push notifications, and Sentry receives error reports if you consent.</td>
+                    <td role="cell">App-generated device identifier, device make/model, OS version, and push notification token (FCM/APNs). If you turn on error reporting, reports include the type of Dart/Flutter error, its location in the code, and app version information.</td>
+                    <td role="cell">Deliver HR notifications, manage devices used to sign in, and diagnose errors when you choose to send reports.</td>
+                    <td role="cell">Your organization’s HRM server manages sign-in devices, Firebase Cloud Messaging delivers push notifications, and Sentry receives error reports if you consent.</td>
                   </tr>
                 </tbody>
               </table>
@@ -459,6 +504,7 @@
           </div>
         </div>
         <div class="clause" id="account-deletion">
+          <span id="account-deletion-en" aria-hidden="true"></span>
           <div lang="vi">
             <h3>7. Quản lý tài khoản và yêu cầu liên quan đến dữ liệu</h3>
             <div class="callout">
@@ -700,11 +746,11 @@
           </div>
         </div>
       </article>
+      <footer class="footer">
+        <a class="back-to-top" href="#top" lang="vi">Về đầu trang</a>
+        <a class="back-to-top" href="#privacy-policy" lang="en">Back to top</a>
+        <p><span lang="vi">&copy; 2026 Công ty Cổ phần Công nghệ Highnote. Bảo lưu mọi quyền.</span><span lang="en">&copy; 2026 Highnote Technology Joint Stock Company (Highnote JSC). All rights reserved.</span></p>
+      </footer>
     </main>
-    <footer class="footer">
-      <a class="back-to-top" href="#top"><span lang="vi">Về đầu trang</span><span lang="en">Back to top</span></a>
-      <p><span lang="vi">&copy; 2026 Công ty Cổ phần Công nghệ Highnote. Bảo lưu mọi quyền.</span><span lang="en">&copy; 2026 Highnote Technology Joint Stock Company (Highnote JSC). All rights reserved.</span></p>
-    </footer>
-  </div>
 </body>
 </html>
