@@ -12,6 +12,18 @@
         document.documentElement.lang = code;
         document.documentElement.dataset.language = code;
       }
+      function selectDocument() {
+        const anchor = location.hash.slice(1).replace(/-en$/, "");
+        if (anchor === "privacy-policy" || anchor === "account-deletion") {
+          document.documentElement.dataset.document = "privacy";
+        } else if (anchor === "terms-of-service") {
+          document.documentElement.dataset.document = "terms";
+        } else {
+          delete document.documentElement.dataset.document;
+        }
+      }
+      selectDocument();
+      addEventListener("hashchange", selectDocument);
       document.addEventListener("DOMContentLoaded", () => {
         document.querySelectorAll(".language-picker a").forEach((link) => {
           link.addEventListener("click", (event) => {
@@ -100,6 +112,14 @@
     }
     #privacy-policy { grid-area: privacy; }
     #terms-of-service { grid-area: terms; }
+    html[data-document="privacy"] #terms-of-service,
+    html[data-document="terms"] #privacy-policy { display: none; }
+    main:has(#privacy-policy:target) #terms-of-service,
+    main:has(#privacy-policy-en:target) #terms-of-service,
+    main:has(#account-deletion:target) #terms-of-service,
+    main:has(#account-deletion-en:target) #terms-of-service,
+    main:has(#terms-of-service:target) #privacy-policy,
+    main:has(#terms-of-service-en:target) #privacy-policy { display: none; }
     #privacy-policy, #privacy-policy-en { scroll-margin-top: 76px; }
     .language-target {
       position: absolute;
@@ -209,9 +229,67 @@
       :root { --gutter: 16px; }
       .document { padding-inline: 16px; }
     }
+    @media screen and (max-width: 48rem) {
+      .table-wrap {
+        border: 0;
+        border-radius: 0;
+        overflow-x: visible;
+      }
+      table {
+        display: block;
+        min-width: 0;
+      }
+      thead {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        margin: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      tbody tr {
+        display: block;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        background: var(--surface);
+        overflow: hidden;
+      }
+      tbody tr:nth-child(even) {
+        background: var(--surface);
+      }
+      tbody th,
+      tbody td {
+        display: block;
+        width: 100%;
+        padding: 10px 12px;
+        border-top: 1px solid var(--line);
+      }
+      tbody th {
+        border-top: 0;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 0.9375rem;
+        font-weight: 650;
+      }
+      tbody td::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 4px;
+        color: var(--muted);
+        font-size: 0.75rem;
+        font-weight: 650;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+    }
     code { font-size: 0.9em; }
-    .footer { grid-area: footer; padding-block: 24px 32px; color: var(--muted); font-size: 0.875rem; }
-    .footer p { margin: 0; }
+    .footer { grid-area: footer; padding-block: 24px 32px; color: var(--muted); font-size: 0.875rem; text-align: center; }
+    .footer p { margin: 0; text-align: center; }
     .back-to-top { --localized-display: inline-flex; display: inline-flex; align-items: center; min-height: 48px; }
     @media print {
       .page-actions { display: none; }
@@ -252,7 +330,7 @@
         <div class="clause">
           <div lang="vi">
             <h3>1. Phạm vi áp dụng và vai trò xử lý dữ liệu</h3>
-            <p>Chính sách Quyền riêng tư này giải thích cách ứng dụng di động <strong>HighHRM</strong> thu thập, sử dụng, lưu trữ, bảo vệ và chia sẻ dữ liệu cá nhân khi bạn sử dụng ứng dụng.</p>
+            <p>Chính sách Quyền riêng tư này giải thích cách ứng dụng di động <strong>HighHRM</strong> thu thập, sử dụng, lưu trữ, bảo vệ và chia sẻ dữ liệu cá nhân khi bạn sử dụng ứng dụng. Việc sử dụng ứng dụng cũng tuân theo <a href="#terms-of-service">Điều khoản sử dụng HighHRM</a>.</p>
             <p>HighHRM là ứng dụng quản trị nhân sự doanh nghiệp (B2B SaaS) do <strong>Công ty Cổ phần Công nghệ Highnote</strong> phát triển. Ứng dụng không hỗ trợ tự đăng ký tài khoản công khai; người dùng truy cập bằng <strong>mã công ty</strong> và <strong>tài khoản do tổ chức / người sử dụng lao động cấp</strong>.</p>
             <ul>
               <li><strong>Tổ chức / Doanh nghiệp của bạn (Bên kiểm soát dữ liệu):</strong> Quyết định mục đích, phạm vi dữ liệu nhân sự, phân quyền truy cập, thời hạn lưu trữ và xử lý các yêu cầu liên quan đến hồ sơ nhân sự trên hệ thống HRM của tổ chức.</li>
@@ -269,7 +347,7 @@
           </div>
           <div lang="en">
             <h3>1. Scope and Data Processing Roles</h3>
-            <p>This Privacy Policy explains how the <strong>HighHRM</strong> mobile application collects, uses, stores, protects, and shares personal data when you use the app.</p>
+            <p>This Privacy Policy explains how the <strong>HighHRM</strong> mobile application collects, uses, stores, protects, and shares personal data when you use the app. Your use of the app is also governed by the <a href="#terms-of-service-en">HighHRM Terms of Service</a>.</p>
             <p>HighHRM is an enterprise human resources (B2B SaaS) application developed by <strong>Highnote Technology Joint Stock Company</strong>. Public self-registration is unavailable. Users access the app using a <strong>company code</strong> and an <strong>account issued by their employer or organization</strong>.</p>
             <ul>
               <li><strong>Your Employer / Organization (Data Controller):</strong> Determines the purposes and scope of HR data processing, access permissions, and retention periods. It handles requests concerning HR records on its HRM system.</li>
@@ -303,45 +381,45 @@
                 <tbody role="rowgroup">
                   <tr role="row">
                     <th scope="row" role="rowheader">Tài khoản &amp; xác thực</th>
-                    <td role="cell">Mã công ty, tên đăng nhập, mật khẩu (chỉ gửi để xác thực, không lưu bản rõ), mã phiên (access/refresh token), lịch sử đăng nhập.</td>
-                    <td role="cell">Kết nối đúng máy chủ HRM của doanh nghiệp, xác thực đăng nhập, duy trì và bảo vệ phiên sử dụng.</td>
-                    <td role="cell">Dịch vụ tra cứu của Highnote nhận mã công ty để tìm máy chủ. Thông tin xác thực được gửi tới máy chủ HRM của tổ chức.</td>
+                    <td role="cell" data-label="Chi tiết dữ liệu xử lý">Mã công ty, tên đăng nhập, mật khẩu (chỉ gửi để xác thực, không lưu bản rõ), mã phiên (access/refresh token), lịch sử đăng nhập.</td>
+                    <td role="cell" data-label="Mục đích sử dụng">Kết nối đúng máy chủ HRM của doanh nghiệp, xác thực đăng nhập, duy trì và bảo vệ phiên sử dụng.</td>
+                    <td role="cell" data-label="Bên nhận dữ liệu">Dịch vụ tra cứu của Highnote nhận mã công ty để tìm máy chủ. Thông tin xác thực được gửi tới máy chủ HRM của tổ chức.</td>
                   </tr>
                   <tr role="row">
                     <th scope="row" role="rowheader">Hồ sơ nhân sự &amp; công việc</th>
-                    <td role="cell">Thông tin cá nhân, liên hệ, ngày sinh, phòng ban, chức danh, hợp đồng lao động, bảo hiểm, quyết định nhân sự, lịch làm việc, bảng công, phiếu lương, đơn nghỉ phép, tăng ca, công tác, cơm ca và thông báo nội bộ.</td>
-                    <td role="cell">Cung cấp đầy đủ nghiệp vụ nhân sự theo phân quyền của doanh nghiệp. Một số thông tin (như sinh nhật) có thể hiển thị nội bộ theo cấu hình doanh nghiệp.</td>
-                    <td role="cell">Chỉ trong hệ thống HRM của doanh nghiệp bạn và người có thẩm quyền (HR, quản lý, quản trị viên).</td>
+                    <td role="cell" data-label="Chi tiết dữ liệu xử lý">Thông tin cá nhân, liên hệ, ngày sinh, phòng ban, chức danh, hợp đồng lao động, bảo hiểm, quyết định nhân sự, lịch làm việc, bảng công, phiếu lương, đơn nghỉ phép, tăng ca, công tác, cơm ca và thông báo nội bộ.</td>
+                    <td role="cell" data-label="Mục đích sử dụng">Cung cấp đầy đủ nghiệp vụ nhân sự theo phân quyền của doanh nghiệp. Một số thông tin (như sinh nhật) có thể hiển thị nội bộ theo cấu hình doanh nghiệp.</td>
+                    <td role="cell" data-label="Bên nhận dữ liệu">Chỉ trong hệ thống HRM của doanh nghiệp bạn và người có thẩm quyền (HR, quản lý, quản trị viên).</td>
                   </tr>
                   <tr role="row">
                     <th scope="row" role="rowheader">Ảnh chấm công (Camera)</th>
-                    <td role="cell">Ảnh chụp từ camera khi bạn chủ động thực hiện chấm công vào/ra.</td>
-                    <td role="cell">Ghi nhận lượt chấm công; bộ phận nhân sự được phân quyền có thể xem ảnh khi cần để xác minh lượt chấm công, hỗ trợ phát hiện giả mạo hoặc chấm công hộ theo quy định của doanh nghiệp.</td>
-                    <td role="cell">Ảnh được tải qua HTTPS lên kho lưu trữ do hệ thống HRM của doanh nghiệp chỉ định. Nhân sự, quản lý hoặc quản trị viên chỉ có thể xem ảnh theo quyền do doanh nghiệp cấp; nhà cung cấp hạ tầng lưu trữ xử lý dữ liệu để cung cấp dịch vụ theo thỏa thuận với bên quản lý hệ thống.</td>
+                    <td role="cell" data-label="Chi tiết dữ liệu xử lý">Ảnh chụp từ camera khi bạn chủ động thực hiện chấm công vào/ra.</td>
+                    <td role="cell" data-label="Mục đích sử dụng">Ghi nhận lượt chấm công; bộ phận nhân sự được phân quyền có thể xem ảnh khi cần để xác minh lượt chấm công, hỗ trợ phát hiện giả mạo hoặc chấm công hộ theo quy định của doanh nghiệp.</td>
+                    <td role="cell" data-label="Bên nhận dữ liệu">Ảnh được tải qua HTTPS lên kho lưu trữ do hệ thống HRM của doanh nghiệp chỉ định. Nhân sự, quản lý hoặc quản trị viên chỉ có thể xem ảnh theo quyền do doanh nghiệp cấp; nhà cung cấp hạ tầng lưu trữ xử lý dữ liệu để cung cấp dịch vụ theo thỏa thuận với bên quản lý hệ thống.</td>
                   </tr>
                   <tr role="row">
                     <th scope="row" role="rowheader">Vị trí chấm công (GPS)</th>
-                    <td role="cell">Tọa độ địa lý (kinh độ, vĩ độ) và độ chính xác vị trí khi ứng dụng đang mở trong luồng chấm công (foreground).</td>
-                    <td role="cell">Xác nhận địa điểm chấm công hợp lệ và hiển thị bản đồ địa điểm làm việc khi bạn yêu cầu.</td>
-                    <td role="cell">Gửi về máy chủ HRM của doanh nghiệp; Google Maps xử lý dữ liệu bản đồ khi bạn mở màn hình bản đồ.</td>
+                    <td role="cell" data-label="Chi tiết dữ liệu xử lý">Tọa độ địa lý (kinh độ, vĩ độ) và độ chính xác vị trí khi ứng dụng đang mở trong luồng chấm công (foreground).</td>
+                    <td role="cell" data-label="Mục đích sử dụng">Xác nhận địa điểm chấm công hợp lệ và hiển thị bản đồ địa điểm làm việc khi bạn yêu cầu.</td>
+                    <td role="cell" data-label="Bên nhận dữ liệu">Gửi về máy chủ HRM của doanh nghiệp; Google Maps xử lý dữ liệu bản đồ khi bạn mở màn hình bản đồ.</td>
                   </tr>
                   <tr role="row">
                     <th scope="row" role="rowheader">Ảnh đại diện &amp; quét mã QR</th>
-                    <td role="cell">Ảnh đại diện bạn chủ động chọn qua trình chọn ảnh hệ thống hoặc chụp bằng camera; nội dung mã QR khi bạn quét mã kết nối công ty hoặc xác nhận cơm ca.</td>
-                    <td role="cell">Cập nhật ảnh hồ sơ cá nhân, kết nối nhanh máy chủ công ty hoặc xác nhận nhận suất ăn ca.</td>
-                    <td role="cell">Hệ thống HRM của doanh nghiệp (ảnh đại diện, QR cơm ca) hoặc dịch vụ tra cứu công ty (QR kết nối).</td>
+                    <td role="cell" data-label="Chi tiết dữ liệu xử lý">Ảnh đại diện bạn chủ động chọn qua trình chọn ảnh hệ thống hoặc chụp bằng camera; nội dung mã QR khi bạn quét mã kết nối công ty hoặc xác nhận cơm ca.</td>
+                    <td role="cell" data-label="Mục đích sử dụng">Cập nhật ảnh hồ sơ cá nhân, kết nối nhanh máy chủ công ty hoặc xác nhận nhận suất ăn ca.</td>
+                    <td role="cell" data-label="Bên nhận dữ liệu">Hệ thống HRM của doanh nghiệp (ảnh đại diện, QR cơm ca) hoặc dịch vụ tra cứu công ty (QR kết nối).</td>
                   </tr>
                   <tr role="row">
                     <th scope="row" role="rowheader">Sinh trắc học trên thiết bị</th>
-                    <td role="cell">Chỉ nhận kết quả xác thực thành công/thất bại từ hệ điều hành (Face ID / Touch ID / Vân tay).</td>
-                    <td role="cell">Sau khi hệ điều hành xác thực thành công, ứng dụng có thể dùng mã làm mới phiên đã lưu để đăng nhập lại với máy chủ HRM.</td>
-                    <td role="cell">Không thu thập, không lưu trữ và không truyền mẫu sinh trắc học ra khỏi thiết bị.</td>
+                    <td role="cell" data-label="Chi tiết dữ liệu xử lý">Chỉ nhận kết quả xác thực thành công/thất bại từ hệ điều hành (Face ID / Touch ID / Vân tay).</td>
+                    <td role="cell" data-label="Mục đích sử dụng">Sau khi hệ điều hành xác thực thành công, ứng dụng có thể dùng mã làm mới phiên đã lưu để đăng nhập lại với máy chủ HRM.</td>
+                    <td role="cell" data-label="Bên nhận dữ liệu">Không thu thập, không lưu trữ và không truyền mẫu sinh trắc học ra khỏi thiết bị.</td>
                   </tr>
                   <tr role="row">
                     <th scope="row" role="rowheader">Thông tin thiết bị &amp; chẩn đoán lỗi</th>
-                    <td role="cell">Mã thiết bị do ứng dụng tạo, hãng/mẫu thiết bị, phiên bản hệ điều hành và mã nhận thông báo đẩy (FCM/APNs). Nếu bạn bật gửi báo cáo lỗi, báo cáo gồm loại lỗi Dart/Flutter, vị trí lỗi trong mã và thông tin phiên bản ứng dụng.</td>
-                    <td role="cell">Gửi thông báo nghiệp vụ, quản lý thiết bị đăng nhập và chẩn đoán lỗi khi bạn chọn gửi báo cáo.</td>
-                    <td role="cell">Máy chủ HRM của tổ chức quản lý thiết bị đăng nhập, Firebase Cloud Messaging chuyển thông báo đẩy và Sentry nhận báo cáo lỗi khi bạn đồng ý.</td>
+                    <td role="cell" data-label="Chi tiết dữ liệu xử lý">Mã thiết bị do ứng dụng tạo, hãng/mẫu thiết bị, phiên bản hệ điều hành và mã nhận thông báo đẩy (FCM/APNs). Khi bạn đồng ý gửi báo cáo lỗi, Sentry nhận loại lỗi Dart/Flutter và thông tin phiên bản ứng dụng. Firebase Crashlytics nhận báo cáo sự cố, thông tin thiết bị, hệ điều hành và phiên bản ứng dụng.</td>
+                    <td role="cell" data-label="Mục đích sử dụng">Gửi thông báo nghiệp vụ, quản lý thiết bị đăng nhập và chẩn đoán lỗi khi bạn chọn gửi báo cáo.</td>
+                    <td role="cell" data-label="Bên nhận dữ liệu">Máy chủ HRM của tổ chức quản lý thiết bị đăng nhập. Firebase Cloud Messaging chuyển thông báo đẩy. Sentry và Firebase Crashlytics nhận báo cáo lỗi khi bạn đồng ý.</td>
                   </tr>
                 </tbody>
               </table>
@@ -364,45 +442,45 @@
                 <tbody role="rowgroup">
                   <tr role="row">
                     <th scope="row" role="rowheader">Account &amp; Authentication</th>
-                    <td role="cell">Company code, username, password (sent only for authentication and not stored in plaintext), access and refresh tokens, and sign-in history.</td>
-                    <td role="cell">Locate your organization’s HRM server, authenticate sign-in, maintain and protect active sessions.</td>
-                    <td role="cell">Highnote’s lookup service receives the company code to find the server. Sign-in credentials go to your organization’s HRM server.</td>
+                    <td role="cell" data-label="Specific Data Processed">Company code, username, password (sent only for authentication and not stored in plaintext), access and refresh tokens, and sign-in history.</td>
+                    <td role="cell" data-label="Purpose">Locate your organization’s HRM server, authenticate sign-in, maintain and protect active sessions.</td>
+                    <td role="cell" data-label="Data Recipients">Highnote’s lookup service receives the company code to find the server. Sign-in credentials go to your organization’s HRM server.</td>
                   </tr>
                   <tr role="row">
                     <th scope="row" role="rowheader">Personnel &amp; Work Records</th>
-                    <td role="cell">Personal and contact details, date of birth, department, job title, employment contracts, insurance records, personnel decisions, work schedules, timesheets, payslips, leave, overtime, business trip and shift meal requests, and internal notifications.</td>
-                    <td role="cell">Provide HR features according to your organization’s access permissions. Certain details, such as birthdays, may be visible internally depending on your organization’s settings.</td>
-                    <td role="cell">Your organization’s HRM system and authorized personnel (HR, managers, administrators).</td>
+                    <td role="cell" data-label="Specific Data Processed">Personal and contact details, date of birth, department, job title, employment contracts, insurance records, personnel decisions, work schedules, timesheets, payslips, leave, overtime, business trip and shift meal requests, and internal notifications.</td>
+                    <td role="cell" data-label="Purpose">Provide HR features according to your organization’s access permissions. Certain details, such as birthdays, may be visible internally depending on your organization’s settings.</td>
+                    <td role="cell" data-label="Data Recipients">Your organization’s HRM system and authorized personnel (HR, managers, administrators).</td>
                   </tr>
                   <tr role="row">
                     <th scope="row" role="rowheader">Attendance Photos (Camera)</th>
-                    <td role="cell">Photo captured by the camera when you explicitly initiate an attendance check-in/check-out.</td>
-                    <td role="cell">Record attendance; authorized HR staff may review the photo when needed to verify an attendance record and help detect impersonation or check-ins on another person's behalf, in accordance with your employer’s attendance policy.</td>
-                    <td role="cell">Uploaded over HTTPS to storage designated by your organization's HRM system. HR staff, managers, or administrators can view photos only according to permissions granted by your organization; the storage infrastructure provider processes the data to provide its service under its agreement with the system operator.</td>
+                    <td role="cell" data-label="Specific Data Processed">Photo captured by the camera when you explicitly initiate an attendance check-in/check-out.</td>
+                    <td role="cell" data-label="Purpose">Record attendance; authorized HR staff may review the photo when needed to verify an attendance record and help detect impersonation or check-ins on another person's behalf, in accordance with your employer’s attendance policy.</td>
+                    <td role="cell" data-label="Data Recipients">Uploaded over HTTPS to storage designated by your organization's HRM system. HR staff, managers, or administrators can view photos only according to permissions granted by your organization; the storage infrastructure provider processes the data to provide its service under its agreement with the system operator.</td>
                   </tr>
                   <tr role="row">
                     <th scope="row" role="rowheader">Attendance Location (GPS)</th>
-                    <td role="cell">Geographic coordinates (latitude, longitude) and accuracy reading while the app is open on the attendance screen.</td>
-                    <td role="cell">Verify that the check-in location is valid and display the workplace map on request.</td>
-                    <td role="cell">Your organization’s HRM server; Google Maps processes map tile requests when you open the map view.</td>
+                    <td role="cell" data-label="Specific Data Processed">Geographic coordinates (latitude, longitude) and accuracy reading while the app is open on the attendance screen.</td>
+                    <td role="cell" data-label="Purpose">Verify that the check-in location is valid and display the workplace map on request.</td>
+                    <td role="cell" data-label="Data Recipients">Your organization’s HRM server; Google Maps processes map tile requests when you open the map view.</td>
                   </tr>
                   <tr role="row">
                     <th scope="row" role="rowheader">Profile Photos &amp; QR Codes</th>
-                    <td role="cell">Profile picture you select via the system photo picker or capture with the camera; QR code content scanned to connect your company or verify a shift meal.</td>
-                    <td role="cell">Update your employee avatar, connect to your company’s HRM server, or confirm shift meal pickup.</td>
-                    <td role="cell">Your organization’s HRM server (avatar, meal QR) or Highnote activation service (company QR).</td>
+                    <td role="cell" data-label="Specific Data Processed">Profile picture you select via the system photo picker or capture with the camera; QR code content scanned to connect your company or verify a shift meal.</td>
+                    <td role="cell" data-label="Purpose">Update your employee avatar, connect to your company’s HRM server, or confirm shift meal pickup.</td>
+                    <td role="cell" data-label="Data Recipients">Your organization’s HRM server (avatar, meal QR) or Highnote activation service (company QR).</td>
                   </tr>
                   <tr role="row">
                     <th scope="row" role="rowheader">Device Biometrics</th>
-                    <td role="cell">Boolean pass/fail authentication result returned by the OS (Face ID / Touch ID / Android Biometrics).</td>
-                    <td role="cell">After successful device authentication, the app can use the stored refresh token to sign back in to the HRM server.</td>
-                    <td role="cell">Biometric templates stay strictly inside the device OS enclave and are never shared or transmitted.</td>
+                    <td role="cell" data-label="Specific Data Processed">Boolean pass/fail authentication result returned by the OS (Face ID / Touch ID / Android Biometrics).</td>
+                    <td role="cell" data-label="Purpose">After successful device authentication, the app can use the stored refresh token to sign back in to the HRM server.</td>
+                    <td role="cell" data-label="Data Recipients">Biometric templates stay strictly inside the device OS enclave and are never shared or transmitted.</td>
                   </tr>
                   <tr role="row">
                     <th scope="row" role="rowheader">Device &amp; Diagnostics</th>
-                    <td role="cell">App-generated device identifier, device make/model, OS version, and push notification token (FCM/APNs). If you turn on error reporting, reports include the type of Dart/Flutter error, its location in the code, and app version information.</td>
-                    <td role="cell">Deliver HR notifications, manage devices used to sign in, and diagnose errors when you choose to send reports.</td>
-                    <td role="cell">Your organization’s HRM server manages sign-in devices, Firebase Cloud Messaging delivers push notifications, and Sentry receives error reports if you consent.</td>
+                    <td role="cell" data-label="Specific Data Processed">App-generated device identifier, device make/model, OS version, and push notification token (FCM/APNs). If you agree to send error reports, Sentry receives Dart/Flutter error types and app version information. Firebase Crashlytics receives crash reports and device, operating system, and app version information.</td>
+                    <td role="cell" data-label="Purpose">Deliver HR notifications, manage devices used to sign in, and diagnose errors when you choose to send reports.</td>
+                    <td role="cell" data-label="Data Recipients">Your organization’s HRM server manages sign-in devices. Firebase Cloud Messaging delivers push notifications. Sentry and Firebase Crashlytics receive error reports if you consent.</td>
                   </tr>
                 </tbody>
               </table>
@@ -440,6 +518,7 @@
             <ul>
               <li><strong>Hệ thống HRM và kho lưu trữ của tổ chức bạn:</strong> Tiếp nhận dữ liệu xác thực, hồ sơ nhân sự, đơn từ, ảnh và tọa độ chấm công theo hợp đồng giữa tổ chức bạn và Highnote.</li>
               <li><strong>Firebase Cloud Messaging:</strong> Hỗ trợ gửi thông báo đẩy.</li>
+              <li><strong>Firebase Crashlytics:</strong> Nhận báo cáo sự cố native, thông tin thiết bị, hệ điều hành và phiên bản ứng dụng khi bạn đồng ý. Báo cáo có thể được lưu tạm trên thiết bị trước khi gửi hoặc xóa.</li>
               <li><strong>Sentry:</strong> Nhận báo cáo lỗi Dart/Flutter khi bạn đồng ý. Báo cáo không chứa mã xác thực, ảnh chấm công hoặc hồ sơ nhân sự. Tùy chọn mặc định tắt. Bạn có thể thay đổi lựa chọn bất cứ lúc nào tại <strong>Cài đặt → Gửi báo cáo lỗi</strong>.</li>
               <li><strong>Google Maps Platform:</strong> Hiển thị bản đồ khi bạn mở màn hình xem vị trí chấm công hoặc địa điểm làm việc.</li>
               <li><strong>Cơ quan nhà nước có thẩm quyền:</strong> Khi có yêu cầu hợp pháp theo quy định của pháp luật Việt Nam.</li>
@@ -453,6 +532,7 @@
             <ul>
               <li><strong>Your Organization’s HRM Server &amp; Storage:</strong> Receives authentication data, HR records, requests, attendance photos, and check-in coordinates under the agreement between your organization and Highnote.</li>
               <li><strong>Firebase Cloud Messaging:</strong> Delivers push notifications.</li>
+              <li><strong>Firebase Crashlytics:</strong> Receives native crash reports and device, operating system, and app version information if you consent. Reports may be temporarily stored on the device before sending or deletion.</li>
               <li><strong>Sentry:</strong> Receives Dart/Flutter error reports if you consent. Reports exclude authentication tokens, attendance photos, and HR records. Reporting is off by default. You can change your choice at any time under <strong>Settings → Send error reports</strong>.</li>
               <li><strong>Google Maps Platform:</strong> Renders maps when you open the workplace or check-in location view.</li>
               <li><strong>Competent Authorities:</strong> Receive data in response to a lawful request under Vietnamese law.</li>
@@ -490,7 +570,7 @@
               <li><strong>Dữ liệu nhân sự, chấm công, bảng công, phiếu lương:</strong> Do tổ chức của bạn quản lý và lưu giữ theo quy chế nội bộ cũng như thời hạn lưu trữ bắt buộc của pháp luật lao động, kế toán và bảo hiểm xã hội.</li>
               <li><strong>Ảnh chấm công:</strong> Thời hạn lưu trữ do doanh nghiệp cấu hình theo chính sách của mình và pháp luật áp dụng. Để biết thời hạn cụ thể hoặc cách xử lý ảnh khi hết thời hạn, vui lòng liên hệ bộ phận nhân sự hoặc quản trị viên của doanh nghiệp.</li>
               <li><strong>Dữ liệu phiên trên thiết bị:</strong> Mã phiên và hồ sơ lưu tạm được lưu để duy trì hoặc khôi phục phiên đăng nhập, và được xóa khi bạn đăng xuất hoặc đổi máy chủ công ty.</li>
-              <li><strong>Báo cáo lỗi (Sentry):</strong> Thời hạn lưu phụ thuộc vào cấu hình dự án. Bạn có thể liên hệ Highnote để hỏi về thời hạn áp dụng.</li>
+              <li><strong>Báo cáo lỗi (Sentry / Firebase Crashlytics):</strong> Thời hạn lưu phụ thuộc vào cấu hình dự án. Bạn có thể liên hệ Highnote để hỏi về thời hạn áp dụng.</li>
             </ul>
           </div>
           <div lang="en">
@@ -499,7 +579,7 @@
               <li><strong>HR, Attendance, Timesheet &amp; Payroll Records:</strong> Managed and retained by your organization in accordance with its policies and the retention periods required under applicable labor, accounting, and social insurance laws.</li>
               <li><strong>Attendance Photos:</strong> The retention period is configured by your organization in accordance with its policies and applicable law. Contact your organization's HR team or administrator for the applicable period and how photos are handled when it ends.</li>
               <li><strong>On-device session data:</strong> Session tokens and cached profile details are stored to maintain or restore sign-in and cleared when you sign out or change company servers.</li>
-              <li><strong>Error reports (Sentry):</strong> Retention depends on the project settings. Contact Highnote for the applicable retention period.</li>
+              <li><strong>Error reports (Sentry / Firebase Crashlytics):</strong> Retention depends on the project settings. Contact Highnote for the applicable retention period.</li>
             </ul>
           </div>
         </div>
@@ -556,6 +636,7 @@
               <li><strong>Đơn vị phát triển:</strong> Công ty Cổ phần Công nghệ Highnote</li>
               <li><strong>Email hỗ trợ &amp; bảo mật dữ liệu:</strong> <a href="mailto:support@highnote.vn">support@highnote.vn</a></li>
               <li><strong>Website:</strong> <a href="https://highnote.vn">https://highnote.vn</a></li>
+              <li><strong>Tài liệu liên quan:</strong> <a href="#terms-of-service">Điều khoản sử dụng HighHRM</a></li>
             </ul>
           </div>
           <div lang="en">
@@ -565,6 +646,7 @@
               <li><strong>Developer:</strong> Highnote Technology Joint Stock Company</li>
               <li><strong>Support &amp; Privacy Contact:</strong> <a href="mailto:support@highnote.vn">support@highnote.vn</a></li>
               <li><strong>Website:</strong> <a href="https://highnote.vn">https://highnote.vn</a></li>
+              <li><strong>Related Document:</strong> <a href="#terms-of-service-en">HighHRM Terms of Service</a></li>
             </ul>
           </div>
         </div>
