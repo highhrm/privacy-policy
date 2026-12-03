@@ -25,12 +25,30 @@
       selectDocument();
       addEventListener("hashchange", selectDocument);
       document.addEventListener("DOMContentLoaded", () => {
+        const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
         document.querySelectorAll(".language-picker a").forEach((link) => {
           link.addEventListener("click", (event) => {
             event.preventDefault();
+            const next = link.lang === "en" ? "en" : "vi";
+            const current =
+              document.documentElement.dataset.language ||
+              (location.hash.endsWith("-en") ? "en" : "vi");
+            if (current === next) return;
+            document.documentElement.lang = next;
+            document.documentElement.dataset.language = next;
             const target = new URL(location.href);
-            target.searchParams.set("lang", link.lang);
-            location.assign(target.href);
+            target.searchParams.set("lang", next);
+            history.replaceState(null, "", target.href);
+            if (!reducedMotion.matches) {
+              document.querySelectorAll("main > article, main > footer").forEach((el) => {
+                if (typeof el.animate === "function") {
+                  el.animate(
+                    [{ opacity: 0.45 }, { opacity: 1 }],
+                    { duration: 180, easing: "ease-out" }
+                  );
+                }
+              });
+            }
           });
         });
       });
@@ -66,7 +84,7 @@
         --focus: #84b9ff;
       }
     }
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     html { scroll-padding-top: 12px; }
     body {
       margin: 0;
@@ -130,47 +148,91 @@
     #privacy-policy-en { grid-area: privacy; }
     #terms-of-service-en { grid-area: terms; }
     .language-picker {
-      display: inline-flex;
+      --picker-pad: 4px;
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: center;
-      padding: 3px;
-      gap: 2px;
+      padding: var(--picker-pad);
+      gap: var(--picker-pad);
       border: 1px solid var(--line);
       border-radius: 999px;
       background: var(--surface-muted);
       box-shadow: inset 0 1px 2px rgba(16, 24, 40, 0.04);
     }
+    .language-picker::before {
+      content: "";
+      position: absolute;
+      inset-block: var(--picker-pad);
+      left: var(--picker-pad);
+      width: calc((100% - var(--picker-pad) * 3) / 2);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: 999px;
+      background: var(--surface);
+      box-shadow: 0 1px 3px rgba(16, 24, 40, 0.1);
+      pointer-events: none;
+      transform: translateX(0);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    html[data-language="en"] .language-picker::before,
+    html:not([data-language]) .language-target:target ~ .page-actions .language-picker::before,
+    html:not([data-language]) main:has(#account-deletion-en:target) .language-picker::before {
+      transform: translateX(calc(100% + var(--picker-pad)));
+    }
     .language-picker a {
-      display: inline-flex;
+      --picker-color: var(--muted);
+      position: relative;
+      z-index: 1;
+      display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 34px;
+      gap: 7px;
+      width: 100%;
+      height: 34px;
       padding-inline: 14px;
-      border: 1px solid transparent;
+      border: 0;
       border-radius: 999px;
+      background: transparent;
       text-align: center;
-      color: var(--muted);
+      color: var(--picker-color);
       font-size: 0.8125rem;
       font-weight: 600;
       line-height: 1;
       white-space: nowrap;
       text-decoration: none;
-      transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: color 200ms ease, opacity 140ms ease, box-shadow 160ms ease;
     }
     .language-picker a:hover { color: var(--accent); }
+    .flag-icon {
+      width: 18px;
+      height: 13px;
+      flex-shrink: 0;
+      border-radius: 2px;
+      box-shadow: 0 0 0 1px rgba(16, 24, 40, 0.08);
+    }
+    .language-picker a:active { opacity: 0.72; }
+    .language-picker a:focus-visible {
+      outline: 2px solid transparent;
+      outline-offset: 0;
+      box-shadow: 0 0 0 2px var(--focus);
+      z-index: 2;
+    }
     .language-picker a[lang="vi"],
     html[data-language="en"] .language-picker a[lang="en"],
     html:not([data-language]) .language-target:target ~ .page-actions a[lang="en"] {
-      color: var(--accent);
-      border-color: rgba(21, 112, 239, 0.22);
-      background: var(--surface);
-      box-shadow: 0 1px 3px rgba(16, 24, 40, 0.1);
+      --picker-color: var(--accent);
     }
     html[data-language="en"] .language-picker a[lang="vi"],
     html:not([data-language]) .language-target:target ~ .page-actions a[lang="vi"] {
-      color: var(--muted);
-      border-color: transparent;
-      background: transparent;
-      box-shadow: none;
+      --picker-color: var(--muted);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .language-picker::before,
+      .language-picker a { transition: none; }
     }
     main :is(h1, article, footer) [lang="en"] { display: none; }
     html[data-language="en"] main :is(h1, article, footer) [lang="en"],
@@ -184,16 +246,10 @@
     }
     html:not([data-language]) main:has(#account-deletion-en:target) :is(h1, article, footer) [lang="vi"] { display: none; }
     html:not([data-language]) main:has(#account-deletion-en:target) .language-picker a[lang="en"] {
-      color: var(--accent);
-      border-color: rgba(21, 112, 239, 0.22);
-      background: var(--surface);
-      box-shadow: 0 1px 3px rgba(16, 24, 40, 0.1);
+      --picker-color: var(--accent);
     }
     html:not([data-language]) main:has(#account-deletion-en:target) .language-picker a[lang="vi"] {
-      color: var(--muted);
-      border-color: transparent;
-      background: transparent;
-      box-shadow: none;
+      --picker-color: var(--muted);
     }
     .document {
       border: 1px solid var(--line);
@@ -316,8 +372,28 @@
       <h1 class="visually-hidden"><span lang="vi">Điều khoản và quyền riêng tư HighHRM</span><span lang="en">HighHRM Terms and Privacy</span></h1>
       <div class="page-actions">
         <nav class="language-picker" aria-label="Ngôn ngữ / Language">
-          <a href="?lang=vi#privacy-policy" lang="vi">Tiếng Việt</a>
-          <a href="?lang=en#privacy-policy-en" lang="en">English</a>
+          <a href="?lang=vi#privacy-policy" lang="vi">
+            <svg class="flag-icon" viewBox="0 0 28 20" aria-hidden="true" focusable="false">
+              <rect width="28" height="20" fill="#EA403F"/>
+              <path d="M14 12.34L10.473 14.854L11.775 10.723L8.294 8.146L12.625 8.107L14 4L15.375 8.107L19.706 8.146L16.226 10.723L17.527 14.854L14 12.34Z" fill="#FFFE4E"/>
+            </svg>
+            <span>Tiếng Việt</span>
+          </a>
+          <a href="?lang=en#privacy-policy-en" lang="en">
+            <svg class="flag-icon" viewBox="0 0 28 20" aria-hidden="true" focusable="false">
+              <rect width="28" height="20" fill="#FFF"/>
+              <path d="M0 0H28V1.54H0ZM0 3.08H28V4.62H0ZM0 6.15H28V7.69H0ZM0 9.23H28V10.77H0ZM0 12.31H28V13.85H0ZM0 15.38H28V16.92H0ZM0 18.46H28V20H0Z" fill="#D02F44"/>
+              <rect width="12" height="10.77" fill="#46467F"/>
+              <g fill="#FFF">
+                <circle cx="2.2" cy="2" r="0.65"/><circle cx="4.8" cy="2" r="0.65"/><circle cx="7.4" cy="2" r="0.65"/><circle cx="10" cy="2" r="0.65"/>
+                <circle cx="3.5" cy="3.8" r="0.65"/><circle cx="6.1" cy="3.8" r="0.65"/><circle cx="8.7" cy="3.8" r="0.65"/>
+                <circle cx="2.2" cy="5.5" r="0.65"/><circle cx="4.8" cy="5.5" r="0.65"/><circle cx="7.4" cy="5.5" r="0.65"/><circle cx="10" cy="5.5" r="0.65"/>
+                <circle cx="3.5" cy="7.3" r="0.65"/><circle cx="6.1" cy="7.3" r="0.65"/><circle cx="8.7" cy="7.3" r="0.65"/>
+                <circle cx="2.2" cy="9" r="0.65"/><circle cx="4.8" cy="9" r="0.65"/><circle cx="7.4" cy="9" r="0.65"/><circle cx="10" cy="9" r="0.65"/>
+              </g>
+            </svg>
+            <span>English</span>
+          </a>
         </nav>
       </div>
       <article class="document" id="privacy-policy" aria-labelledby="privacy-policy-title">
