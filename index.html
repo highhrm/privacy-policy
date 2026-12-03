@@ -488,9 +488,9 @@
                     <td role="cell" data-label="Bên nhận dữ liệu">Ảnh được tải qua HTTPS lên kho lưu trữ do hệ thống HRM của doanh nghiệp chỉ định. Nhân sự, quản lý hoặc quản trị viên chỉ có thể xem ảnh theo quyền do doanh nghiệp cấp; nhà cung cấp hạ tầng lưu trữ xử lý dữ liệu để cung cấp dịch vụ theo thỏa thuận với bên quản lý hệ thống.</td>
                   </tr>
                   <tr role="row">
-                    <th scope="row" role="rowheader">Vị trí chấm công (GPS)</th>
-                    <td role="cell" data-label="Chi tiết dữ liệu xử lý">Tọa độ địa lý (kinh độ, vĩ độ) và độ chính xác vị trí khi ứng dụng đang mở trong luồng chấm công (foreground).</td>
-                    <td role="cell" data-label="Mục đích sử dụng">Xác nhận địa điểm chấm công hợp lệ và hiển thị bản đồ địa điểm làm việc khi bạn yêu cầu.</td>
+                    <th scope="row" role="rowheader">Vị trí chấm công (GPS chính xác)</th>
+                    <td role="cell" data-label="Chi tiết dữ liệu xử lý">Tọa độ địa lý chính xác (kinh độ, vĩ độ) và độ chính xác vị trí khi ứng dụng đang mở trong luồng chấm công (foreground). Không sử dụng vị trí tương đối (Approximate/Reduced) để chấm công.</td>
+                    <td role="cell" data-label="Mục đích sử dụng">Xác nhận chính xác địa điểm chấm công hợp lệ và hiển thị bản đồ địa điểm làm việc khi bạn yêu cầu.</td>
                     <td role="cell" data-label="Bên nhận dữ liệu">Gửi về máy chủ HRM của doanh nghiệp; Google Maps xử lý dữ liệu bản đồ khi bạn mở màn hình bản đồ.</td>
                   </tr>
                   <tr role="row">
@@ -549,9 +549,9 @@
                     <td role="cell" data-label="Data Recipients">Uploaded over HTTPS to storage designated by your organization's HRM system. HR staff, managers, or administrators can view photos only according to permissions granted by your organization; the storage infrastructure provider processes the data to provide its service under its agreement with the system operator.</td>
                   </tr>
                   <tr role="row">
-                    <th scope="row" role="rowheader">Attendance Location (GPS)</th>
-                    <td role="cell" data-label="Specific Data Processed">Geographic coordinates (latitude, longitude) and accuracy reading while the app is open on the attendance screen.</td>
-                    <td role="cell" data-label="Purpose">Verify that the check-in location is valid and display the workplace map on request.</td>
+                    <th scope="row" role="rowheader">Attendance Location (Precise GPS)</th>
+                    <td role="cell" data-label="Specific Data Processed">Precise geographic coordinates (latitude, longitude) and accuracy reading while the app is open on the attendance screen. Approximate/reduced location is not accepted for check-in.</td>
+                    <td role="cell" data-label="Purpose">Accurately verify that the check-in location is valid and display the workplace map on request.</td>
                     <td role="cell" data-label="Data Recipients">Your organization’s HRM server; Google Maps processes map tile requests when you open the map view.</td>
                   </tr>
                   <tr role="row">
@@ -582,7 +582,7 @@
             <h3>3. Quyền truy cập trên thiết bị (Permissions)</h3>
             <ul>
               <li><strong>Camera:</strong> Chỉ kích hoạt khi bạn chụp ảnh chấm công, chụp ảnh đại diện hoặc quét mã QR.</li>
-              <li><strong>Vị trí khi đang dùng ứng dụng (Location When In Use):</strong> Dùng để lấy vị trí thiết bị khi chấm công. Bản đồ địa điểm làm việc hiển thị tọa độ của địa điểm do tổ chức cung cấp.</li>
+              <li><strong>Vị trí chính xác khi đang dùng ứng dụng (Precise Location When In Use):</strong> Bắt buộc để lấy tọa độ chính xác khi chấm công nhằm đối chiếu đúng địa điểm làm việc. Nếu bạn chỉ cấp quyền vị trí tương đối (Approximate/Reduced), ứng dụng sẽ yêu cầu bật Vị trí chính xác trước khi cho phép xác nhận chấm công. Bản đồ địa điểm làm việc hiển thị tọa độ của địa điểm do tổ chức cung cấp.</li>
               <li><strong>Thư viện ảnh (Photo Picker):</strong> Chỉ đọc đúng bức ảnh bạn chủ động chọn để cập nhật ảnh đại diện; không quét toàn bộ thư viện ảnh.</li>
               <li><strong>Sinh trắc học (Face ID / vân tay):</strong> Đăng nhập bằng sinh trắc học là tùy chọn. Bạn có thể dùng mật khẩu để đăng nhập.</li>
               <li><strong>Thông báo (Notifications):</strong> Tùy chọn; dùng để nhận thông báo duyệt đơn, bảng công, thông báo nội bộ từ doanh nghiệp.</li>
@@ -593,7 +593,7 @@
             <h3>3. Device Permissions</h3>
             <ul>
               <li><strong>Camera:</strong> Used only when you take an attendance photo, take a profile photo, or scan a QR code.</li>
-              <li><strong>Location (When In Use):</strong> Used to obtain your device’s location during the attendance flow. The workplace map shows site coordinates provided by your organization.</li>
+              <li><strong>Precise Location (When In Use):</strong> Required to obtain accurate coordinates during the attendance flow to verify your workplace location. If only Approximate/Reduced location is granted, the app will require enabling Precise Location before check-in can be confirmed. The workplace map shows site coordinates provided by your organization.</li>
               <li><strong>Photos (System Photo Picker):</strong> The app accesses only the photo you select for your profile picture and does not scan your photo library.</li>
               <li><strong>Biometrics (Face ID / Fingerprint):</strong> Biometric sign-in is optional. You can sign in with your password.</li>
               <li><strong>Notifications:</strong> Optional. Used for HR request approvals, timesheet updates, and internal company announcements.</li>
@@ -812,13 +812,15 @@
         <div class="clause">
           <div lang="vi">
             <h3>4. Chấm công bằng ảnh, vị trí và quyền riêng tư</h3>
-            <p>Một số tính năng của HighHRM (như chấm công di động, cập nhật ảnh đại diện, quét mã QR) yêu cầu bạn cấp quyền Camera, Vị trí khi dùng ứng dụng hoặc Thư viện ảnh. Việc thu thập và xử lý các dữ liệu này tuân thủ nghiêm ngặt <strong>Chính sách Quyền riêng tư HighHRM</strong> và quy chế lao động nội bộ của tổ chức bạn.</p>
+            <p>Một số tính năng của HighHRM (như chấm công di động, cập nhật ảnh đại diện, quét mã QR) yêu cầu bạn cấp quyền Camera, Vị trí chính xác khi dùng ứng dụng hoặc Thư viện ảnh. Việc thu thập và xử lý các dữ liệu này tuân thủ nghiêm ngặt <strong>Chính sách Quyền riêng tư HighHRM</strong> và quy chế lao động nội bộ của tổ chức bạn.</p>
+            <p>Riêng đối với tính năng chấm công di động, bạn cần bật quyền <strong>Vị trí chính xác (Precise Location)</strong> trên thiết bị Android/iOS trong lúc thực hiện chấm công để hệ thống đối chiếu đúng địa điểm làm việc hợp lệ; chế độ vị trí tương đối sẽ không đủ điều kiện hoàn tất lượt chấm công.</p>
             <p>Ảnh chấm công được gửi đến hệ thống HRM của tổ chức để ghi nhận lượt chấm công. Bộ phận nhân sự được phân quyền có thể xem ảnh khi cần để xác minh lượt chấm công, hỗ trợ phát hiện giả mạo hoặc chấm công hộ theo quy định của tổ chức.</p>
             <p>Thời hạn lưu ảnh do doanh nghiệp cấu hình. Hãy liên hệ bộ phận nhân sự hoặc quản trị viên để biết thời hạn lưu và quyền truy cập. Xem <a href="#account-deletion">mục quản lý tài khoản và yêu cầu liên quan đến dữ liệu</a> để biết cách liên hệ về quyền riêng tư.</p>
           </div>
           <div lang="en">
             <h3>4. Attendance Photo, Location &amp; Privacy</h3>
-            <p>Certain HighHRM features, such as mobile attendance, profile photo updates, and QR scanning, require access to the camera, location while using the app, or the photo library. Collection and processing of this data follow the <strong>HighHRM Privacy Policy</strong> and your organization’s workplace policies.</p>
+            <p>Certain HighHRM features, such as mobile attendance, profile photo updates, and QR scanning, require access to the camera, precise location while using the app, or the photo library. Collection and processing of this data follow the <strong>HighHRM Privacy Policy</strong> and your organization’s workplace policies.</p>
+            <p>For mobile attendance check-in, <strong>Precise Location</strong> must be enabled on your Android or iOS device during check-in so your organization’s HRM system can accurately verify your workplace location; approximate or reduced location is not sufficient to submit an attendance record.</p>
             <p>Attendance photos are sent to your organization's HRM system to record attendance. Authorized HR staff may review them when needed to verify attendance and help detect impersonation or check-ins on another person's behalf, in accordance with your organization's policies.</p>
             <p>Your organization configures the photo retention period. Contact its HR team or administrator for the retention period and access permissions. See <a href="#account-deletion-en">Account Management and Personal Data Requests</a> for privacy contact details.</p>
           </div>
