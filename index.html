@@ -138,7 +138,8 @@
     main:has(#account-deletion-en:target) #terms-of-service,
     main:has(#terms-of-service:target) #privacy-policy,
     main:has(#terms-of-service-en:target) #privacy-policy { display: none; }
-    #privacy-policy, #privacy-policy-en { scroll-margin-top: 76px; }
+    #privacy-policy, #privacy-policy-en,
+    #terms-of-service, #terms-of-service-en { scroll-margin-top: 76px; }
     .language-target {
       position: absolute;
       inset: 0 auto auto 0;
@@ -258,6 +259,9 @@
       border-radius: var(--radius-lg);
     }
     .document + .document { margin-top: 24px; }
+    html[data-document="terms"] #terms-of-service,
+    main:has(#terms-of-service:target) #terms-of-service,
+    main:has(#terms-of-service-en:target) #terms-of-service { margin-top: 0; }
     .document-header { border-bottom: 1px solid var(--line); padding-bottom: 20px; }
     .meta { color: var(--muted); font-size: 0.875rem; margin: 4px 0 0; }
     .clause { margin-top: 24px; }
